@@ -20,7 +20,7 @@ Backend engineers and SREs looking at one slow request (a trace pulled from Jaeg
    - the same query repeated many times in a row under one parent (N+1)
    - retries: repeated calls after an error
    - time a service spent on its own, not waiting on any call it made, while on the critical path
-   - a wait before a span's first child started (queueing, connection setup)
+   - a wait before a span's first child started (queueing, connection setup), reported as part of that span's own work
    - errors on the critical path
 5. **Live capture.** Create a capture session and point any OpenTelemetry SDK or collector at it (`OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` plus a bearer token). Traces appear in the browser as they arrive. Sessions and their spans are deleted after 24 hours.
 6. **Share the finding, not the trace.** Copy a Markdown summary of the critical path and the top findings for an issue or pull request.
