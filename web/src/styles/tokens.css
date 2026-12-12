@@ -26,12 +26,16 @@
   --red: #c8102e;            /* the long pole, and only the long pole: 5.9:1 on stock */
   --red-tint: #f6d3d9;       /* a span on the path, around its own red pieces */
   --red-wash: #fcf0f2;
+  --red-deep: #8e0b20;       /* the dark stripe in a failed span's red own time */
+  --red-stripe: #eaa9b4;     /* the dark stripe in a failed span's tinted bar */
   --lamp: #e89a0c;           /* slack tails: time a span sat ready */
   --lamp-ink: #7a5000;       /* lamp amber dark enough for text: 6.9:1 on stock */
 
   /* Bars off the path */
   --bar: #aab2b8;
   --bar-strong: #7d878e;
+  --row-hover: #f6f8f9;
+  --ink-hover: #2e3338;
 
   /* Type */
   --font: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
@@ -47,5 +51,4 @@
   --radius: 6px;
   --row: 30px;
   --indent: 12px;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }

@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T09:06:02+00:00",
+  "title": "Design System: Longpole",
+  "extensions": {
+    "colorMeta": {
+      "long-pole-red": {
+        "role": "primary",
+        "displayName": "Long Pole Red",
+        "canonical": "#c8102e",
+        "tonalRamp": [
+          "#290000",
+          "#540002",
+          "#830014",
+          "#b50e29",
+          "#de424a",
+          "#fa7675",
+          "#ffa5a2",
+          "#ffd4cf"
+        ]
+      },
+      "path-tint": {
+        "role": "primary",
+        "displayName": "Path Tint",
+        "canonical": "#f6d3d9",
+        "tonalRamp": [
+          "#12080a",
+          "#302023",
+          "#513b3f",
+          "#74595e",
+          "#977a7f",
+          "#b79da2",
+          "#d9c3c6",
+          "#fbe9ec"
+        ]
+      },
+      "path-wash": {
+        "role": "primary",
+        "displayName": "Path Wash",
+        "canonical": "#fcf0f2",
+        "tonalRamp": [
+          "#0e0a0b",
+          "#292324",
+          "#474041",
+          "#685e60",
+          "#897f81",
+          "#aba2a4",
+          "#cec7c8",
+          "#f3edee"
+        ]
+      },
+      "heat-lamp": {
+        "role": "secondary",
+        "displayName": "Heat Lamp",
+        "canonical": "#e89a0c",
+        "tonalRamp": [
+          "#1d0300",
+          "#411800",
+          "#683200",
+          "#914f00",
+          "#b67100",
+          "#d49844",
+          "#f1bf7f",
+          "#ffe7b6"
+        ]
+      },
+      "heat-lamp-ink": {
+        "role": "secondary",
+        "displayName": "Heat Lamp Ink",
+        "canonical": "#7a5000",
+        "tonalRamp": [
+          "#170700",
+          "#371f00",
+          "#5a3b05",
+          "#80581b",
+          "#a37a3f",
+          "#c29e6e",
+          "#e2c49c",
+          "#ffeacb"
+        ]
+      },
+      "stainless": {
+        "role": "neutral",
+        "displayName": "Stainless",
+        "canonical": "#e1e6e9",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232527",
+          "#3f4244",
+          "#5e6264",
+          "#7f8385",
+          "#a2a6a8",
+          "#c6cacb",
+          "#eceff0"
+        ]
+      },
+      "stainless-recess": {
+        "role": "neutral",
+        "displayName": "Stainless Recess",
+        "canonical": "#d3d9dd",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232527",
+          "#3f4345",
+          "#5d6265",
+          "#7e8386",
+          "#a1a6a9",
+          "#c6cacc",
+          "#eceff1"
+        ]
+      },
+      "ticket-stock": {
+        "role": "neutral",
+        "displayName": "Ticket Stock",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "seam": {
+        "role": "neutral",
+        "displayName": "Seam",
+        "canonical": "#c3cbd0",
+        "tonalRamp": [
+          "#090c0d",
+          "#222628",
+          "#3e4346",
+          "#5c6266",
+          "#7d8388",
+          "#a0a6aa",
+          "#c5cacd",
+          "#ebeff2"
+        ]
+      },
+      "seam-soft": {
+        "role": "neutral",
+        "displayName": "Seam Soft",
+        "canonical": "#e7ebee",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232527",
+          "#404244",
+          "#5e6264",
+          "#7f8385",
+          "#a2a5a8",
+          "#c7c9cb",
+          "#edeff0"
+        ]
+      },
+      "rail-graphite": {
+        "role": "neutral",
+        "displayName": "Rail Graphite",
+        "canonical": "#2b3136",
+        "tonalRamp": [
+          "#090b0e",
+          "#222629",
+          "#3e4347",
+          "#5c6267",
+          "#7d8389",
+          "#a0a6ab",
+          "#c5cace",
+          "#ebeff2"
+        ]
+      },
+      "rail-edge": {
+        "role": "neutral",
+        "displayName": "Rail Edge",
+        "canonical": "#8d979f",
+        "tonalRamp": [
+          "#080c0e",
+          "#21262a",
+          "#3c4348",
+          "#5a6269",
+          "#7b848b",
+          "#9ea6ad",
+          "#c3cacf",
+          "#eaeff4"
+        ]
+      },
+      "rail-ink": {
+        "role": "neutral",
+        "displayName": "Rail Ink",
+        "canonical": "#f2f4f5",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#414243",
+          "#606162",
+          "#818283",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "rail-ink-muted": {
+        "role": "neutral",
+        "displayName": "Rail Ink Muted",
+        "canonical": "#c2c9ce",
+        "tonalRamp": [
+          "#090b0d",
+          "#222628",
+          "#3e4346",
+          "#5c6266",
+          "#7d8388",
+          "#a1a6aa",
+          "#c5cacd",
+          "#ebeff1"
+        ]
+      },
+      "rail-field": {
+        "role": "neutral",
+        "displayName": "Rail Field",
+        "canonical": "#3a4147",
+        "tonalRamp": [
+          "#090c0e",
+          "#222629",
+          "#3d4347",
+          "#5b6268",
+          "#7c838a",
+          "#a0a6ab",
+          "#c4cacf",
+          "#ebeff3"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#16191c",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232527",
+          "#404245",
+          "#5e6265",
+          "#7f8386",
+          "#a2a5a9",
+          "#c7c9cc",
+          "#edeff1"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#4a5258",
+        "tonalRamp": [
+          "#090c0e",
+          "#212629",
+          "#3d4347",
+          "#5b6268",
+          "#7c848a",
+          "#9fa6ab",
+          "#c4cacf",
+          "#eaeff3"
+        ]
+      },
+      "ink-tertiary": {
+        "role": "neutral",
+        "displayName": "Ink Tertiary",
+        "canonical": "#626b72",
+        "tonalRamp": [
+          "#080c0e",
+          "#21262a",
+          "#3c4348",
+          "#5a6269",
+          "#7b848a",
+          "#9fa6ac",
+          "#c4cacf",
+          "#eaeff3"
+        ]
+      },
+      "bar-grey": {
+        "role": "neutral",
+        "displayName": "Bar Grey",
+        "canonical": "#aab2b8",
+        "tonalRamp": [
+          "#090c0d",
+          "#222629",
+          "#3d4347",
+          "#5c6267",
+          "#7c8389",
+          "#a0a6ab",
+          "#c5cace",
+          "#ebeff2"
+        ]
+      },
+      "bar-grey-strong": {
+        "role": "neutral",
+        "displayName": "Bar Grey Strong",
+        "canonical": "#7d878e",
+        "tonalRamp": [
+          "#080c0e",
+          "#212629",
+          "#3c4348",
+          "#5a6369",
+          "#7b848a",
+          "#9ea6ac",
+          "#c3cacf",
+          "#eaeff3"
+        ]
+      },
+      "station-slate": {
+        "role": "tertiary",
+        "displayName": "Station Slate",
+        "canonical": "#4f6d8f",
+        "tonalRamp": [
+          "#030c18",
+          "#162638",
+          "#2e445c",
+          "#486483",
+          "#6885a6",
+          "#8fa8c4",
+          "#b7cce4",
+          "#e0f0ff"
+        ]
+      },
+      "station-sage": {
+        "role": "tertiary",
+        "displayName": "Station Sage",
+        "canonical": "#6b8f71",
+        "tonalRamp": [
+          "#030f05",
+          "#172a1b",
+          "#304934",
+          "#4a6a50",
+          "#6b8c70",
+          "#91ae95",
+          "#b9d1bc",
+          "#e1f4e4"
+        ]
+      },
+      "station-heather": {
+        "role": "tertiary",
+        "displayName": "Station Heather",
+        "canonical": "#8a6a9a",
+        "tonalRamp": [
+          "#110617",
+          "#2e1d36",
+          "#4e3759",
+          "#71547f",
+          "#9375a2",
+          "#b49ac1",
+          "#d6c0e1",
+          "#f8e7ff"
+        ]
+      },
+      "station-teal": {
+        "role": "tertiary",
+        "displayName": "Station Teal",
+        "canonical": "#3f8f8b",
+        "tonalRamp": [
+          "#00100f",
+          "#002c2b",
+          "#0a4c4a",
+          "#236e6b",
+          "#48908d",
+          "#77b2ae",
+          "#a4d4d1",
+          "#d2f7f4"
+        ]
+      },
+      "station-brass": {
+        "role": "tertiary",
+        "displayName": "Station Brass",
+        "canonical": "#a08c5b",
+        "tonalRamp": [
+          "#110a00",
+          "#2e2408",
+          "#4e401d",
+          "#715f33",
+          "#938054",
+          "#b3a47d",
+          "#d5c8a8",
+          "#f8eed5"
+        ]
+      },
+      "station-pewter": {
+        "role": "tertiary",
+        "displayName": "Station Pewter",
+        "canonical": "#6f7f8f",
+        "tonalRamp": [
+          "#060c11",
+          "#1e262e",
+          "#38434f",
+          "#556371",
+          "#758493",
+          "#9aa7b4",
+          "#c0cbd6",
+          "#e7f0f9"
+        ]
+      },
+      "station-olive": {
+        "role": "tertiary",
+        "displayName": "Station Olive",
+        "canonical": "#7d8450",
+        "tonalRamp": [
+          "#0b0d00",
+          "#24280a",
+          "#414620",
+          "#606637",
+          "#818757",
+          "#a3aa81",
+          "#c8cdab",
+          "#edf2d7"
+        ]
+      },
+      "station-rosewood": {
+        "role": "tertiary",
+        "displayName": "Station Rosewood",
+        "canonical": "#9a6b6b",
+        "tonalRamp": [
+          "#160606",
+          "#361d1e",
+          "#593838",
+          "#7e5454",
+          "#a17575",
+          "#c19a99",
+          "#e1c0bf",
+          "#ffe7e7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "ticket-time": {
+        "displayName": "Ticket time",
+        "purpose": "Root operation and total duration in the ticket header; 1.75rem under 860px."
+      },
+      "span-title": {
+        "displayName": "Span title",
+        "purpose": "Selected span name in the inspector."
+      },
+      "verdict": {
+        "displayName": "Verdict",
+        "purpose": "The one line under the ticket naming what the request waited on."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Row durations, inspector facts, finding savings, stamps and flags."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Drawer headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Interface text, tabular figures on."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Help, notes, source line, legend, Services table."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Axis ticks, column headers, fact names, chips; sentence case."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Pasted JSON, environment settings, attribute values."
+      }
+    },
+    "shadows": [],
+    "outlines": [
+      {
+        "name": "focus",
+        "value": "2px solid var(--ink); outline-offset: 2px",
+        "purpose": "Every focusable element; rail-ink on the rail, 0 offset on the paste field."
+      },
+      {
+        "name": "selected-row",
+        "value": "inset 0 0 0 1px var(--bar-strong)",
+        "purpose": "Hairline ring around the selected waterfall row. Not elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "rail-step",
+        "value": "left 180ms steps(4, end), width 180ms steps(4, end)",
+        "purpose": "Bars and slack tails moving when a what-if is applied. The only motion; removed under reduced motion."
+      }
+    ],
+    "patterns": [
+      {
+        "name": "error-hatch",
+        "value": "repeating-linear-gradient(135deg, var(--bar-strong) 0 3px, var(--bar) 3px 6px)",
+        "purpose": "Errored bar off the path. On the path: red over #8e0b20 for own time, tint over #eaa9b4 for the rest."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "desktop",
+        "value": ">1100px"
+      },
+      {
+        "name": "tablet",
+        "value": "1100px"
+      },
+      {
+        "name": "stacked",
+        "value": "860px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid ink action: Load trace, Start capture.",
+      "html": "<button class=\"ds-btn-primary\">Load trace</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border:1px solid var(--ink,#16191c);border-radius:6px;background:var(--ink,#16191c);color:var(--stock,#fff);font:500 0.9375rem/1.45 Barlow,'Helvetica Neue',Arial,sans-serif;cursor:pointer}.ds-btn-primary:hover{background:#2e3338}.ds-btn-primary:focus-visible{outline:2px solid var(--ink,#16191c);outline-offset:2px}.ds-btn-primary:disabled{border-color:#c3cbd0;background:#e1e6e9;color:#626b72;cursor:not-allowed}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary action and what-if quick choice; inverts to ink when pressed.",
+      "html": "<div style=\"display:flex;gap:6px\"><button class=\"ds-btn-quiet\">25%</button><button class=\"ds-btn-quiet\">50%</button><button class=\"ds-btn-quiet\" aria-pressed=\"true\">Instant</button></div>",
+      "css": ".ds-btn-quiet{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid #c3cbd0;border-radius:6px;background:#fff;color:#16191c;font:500 0.9375rem/1.45 Barlow,'Helvetica Neue',Arial,sans-serif;cursor:pointer}.ds-btn-quiet:hover{border-color:#7d878e}.ds-btn-quiet:focus-visible{outline:2px solid #16191c;outline-offset:2px}.ds-btn-quiet[aria-pressed=true]{border-color:#16191c;background:#16191c;color:#fff}"
+    },
+    {
+      "name": "Steel Rail",
+      "kind": "nav",
+      "refersTo": "button-rail",
+      "description": "Graphite top bar with wordmark and rail actions.",
+      "html": "<nav class=\"ds-rail\"><span class=\"ds-rail-mark\"><svg width=\"26\" height=\"22\" viewBox=\"0 0 26 22\" aria-hidden=\"true\"><rect x=\"1\" y=\"2\" width=\"12\" height=\"4\" rx=\"1\" fill=\"#f2f4f5\"/><rect x=\"5\" y=\"9\" width=\"20\" height=\"4\" rx=\"1\" fill=\"#c8102e\"/><rect x=\"1\" y=\"16\" width=\"8\" height=\"4\" rx=\"1\" fill=\"#f2f4f5\"/></svg>Longpole</span><span class=\"ds-rail-actions\"><button class=\"ds-rail-btn\">Open trace</button><button class=\"ds-rail-btn\">Live capture</button></span></nav>",
+      "css": ".ds-rail{display:flex;align-items:center;gap:24px;height:52px;padding:0 20px;background:#2b3136;color:#f2f4f5;border-bottom:1px solid #8d979f}.ds-rail-mark{display:flex;align-items:center;gap:10px;font:600 1.25rem/1 'Barlow Condensed',Barlow,sans-serif}.ds-rail-actions{display:flex;gap:6px;margin-left:auto}.ds-rail-btn{height:36px;padding:0 12px;border:1px solid transparent;border-radius:6px;background:transparent;color:#c2c9ce;font:500 0.9375rem Barlow,sans-serif;cursor:pointer}.ds-rail-btn:hover{background:#3a4147;color:#f2f4f5}.ds-rail-btn:focus-visible{outline:2px solid #f2f4f5;outline-offset:2px}"
+    },
+    {
+      "name": "Inspector Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Findings, Span, Services; ink underline on the selected tab.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Findings <span class=\"ds-tab-count\">4</span></button><button class=\"ds-tab\" role=\"tab\">Span</button><button class=\"ds-tab\" role=\"tab\">Services</button></div>",
+      "css": ".ds-tabs{display:flex;padding:0 8px;border-bottom:1px solid #c3cbd0;background:#fff}.ds-tab{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;color:#4a5258;font:500 0.9375rem Barlow,sans-serif;cursor:pointer}.ds-tab:hover{color:#16191c}.ds-tab[aria-selected=true]{color:#16191c;border-bottom-color:#16191c}.ds-tab:focus-visible{outline:2px solid #16191c;outline-offset:2px}.ds-tab-count{min-width:20px;padding:0 6px;border-radius:10px;background:#e1e6e9;font-size:0.75rem;line-height:18px;text-align:center}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Span names inside a finding.",
+      "html": "<span class=\"ds-chip\">SELECT products</span> <span class=\"ds-chip\">GET /stock</span>",
+      "css": ".ds-chip{padding:1px 6px;border-radius:3px;background:#e1e6e9;color:#16191c;font:400 0.75rem Barlow,sans-serif}"
+    },
+    {
+      "name": "Finding Card",
+      "kind": "card",
+      "refersTo": "finding-card",
+      "description": "A ranked finding with its replayed saving; ink border when open.",
+      "html": "<button class=\"ds-finding\"><span class=\"ds-finding-head\"><span class=\"ds-finding-title\">Run the product lookups together</span><span class=\"ds-saving\">61 ms</span></span><span class=\"ds-finding-note\">11 queries run one after another on the path.</span></button>",
+      "css": ".ds-finding{display:grid;gap:6px;width:100%;padding:12px 14px;border:1px solid #c3cbd0;border-radius:6px;background:#fff;text-align:left;font:400 0.9375rem/1.45 Barlow,sans-serif;color:#16191c;cursor:pointer}.ds-finding:hover{border-color:#7d878e}.ds-finding:focus-visible{outline:2px solid #16191c;outline-offset:2px}.ds-finding[aria-expanded=true]{border-color:#16191c}.ds-finding-head{display:flex;justify-content:space-between;gap:10px}.ds-finding-title{font-weight:600;line-height:1.3}.ds-saving{font:600 1.0625rem/1 'Barlow Condensed',Barlow,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.ds-finding-note{color:#4a5258;font-size:0.8125rem}"
+    },
+    {
+      "name": "Paste Field",
+      "kind": "input",
+      "refersTo": "input-paste",
+      "description": "Monospace paste area for trace JSON.",
+      "html": "<textarea class=\"ds-paste\" rows=\"3\" placeholder=\"Paste OTLP, Jaeger or Zipkin JSON\"></textarea>",
+      "css": ".ds-paste{width:100%;padding:10px 12px;border:1px solid #c3cbd0;border-radius:6px;background:#fff;color:#16191c;font:0.8125rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}.ds-paste::placeholder{color:#626b72}.ds-paste:focus-visible{outline:2px solid #16191c;outline-offset:0}"
+    },
+    {
+      "name": "Waterfall Rows",
+      "kind": "custom",
+      "refersTo": "span-bar",
+      "description": "Critical row with red rule, own-time red on tint, amber slack tail; an errored row with hatched bar and ink stamp; a plain grey row.",
+      "html": "<div class=\"ds-wf\"><div class=\"ds-row\"><i class=\"ds-rule\"></i><span class=\"ds-name\"><i class=\"ds-tab\" style=\"background:#4f6d8f\"></i>GET /stock<b class=\"ds-dur ds-crit\">46.7 ms</b></span><span class=\"ds-track\"><span class=\"ds-bar ds-path\" style=\"left:10%;width:40%\"><span class=\"ds-own\" style=\"left:60%;width:40%\"></span></span></span></div><div class=\"ds-row\"><i></i><span class=\"ds-name\"><i class=\"ds-tab\" style=\"background:#6b8f71\"></i>GET /quote<b class=\"ds-dur\">7.12 ms</b></span><span class=\"ds-track\"><span class=\"ds-bar\" style=\"left:52%;width:10%\"></span><span class=\"ds-lamp\" style=\"left:62%;width:22%\"></span></span></div><div class=\"ds-row\"><i></i><span class=\"ds-name\"><i class=\"ds-tab\" style=\"background:#8a6a9a\"></i>POST /charge<b class=\"ds-dur\">39 ms</b></span><span class=\"ds-track\"><span class=\"ds-bar ds-err\" style=\"left:52%;width:20%\"></span><span class=\"ds-flag\" style=\"left:73%\">Error</span></span></div></div>",
+      "css": ".ds-wf{background:#fff;border:1px solid #c3cbd0;border-radius:6px;font:400 0.9375rem Barlow,sans-serif;color:#16191c}.ds-row{display:grid;grid-template-columns:12px 220px 1fr;height:30px;border-bottom:1px solid #e7ebee}.ds-row:hover{background:#f6f8f9}.ds-rule{justify-self:center;width:3px;background:#c8102e}.ds-name{display:flex;align-items:center;gap:4px;padding-right:10px;border-right:1px solid #e7ebee}.ds-tab{display:inline-block;width:4px;height:14px;border-radius:1px;margin-right:4px}.ds-dur{margin-left:auto;color:#4a5258;font:600 0.9375rem/1 'Barlow Condensed',Barlow,sans-serif;font-variant-numeric:tabular-nums}.ds-dur.ds-crit{color:#c8102e}.ds-track{position:relative;margin-left:10px}.ds-bar{position:absolute;top:9px;height:12px;border-radius:2px;background:#aab2b8;overflow:hidden;transition:left 180ms steps(4,end),width 180ms steps(4,end)}.ds-bar.ds-path{background:#f6d3d9}.ds-own{position:absolute;top:0;bottom:0;background:#c8102e}.ds-bar.ds-err{background:repeating-linear-gradient(135deg,#7d878e 0 3px,#aab2b8 3px 6px)}.ds-lamp{position:absolute;top:13px;height:4px;border-radius:0 2px 2px 0;background:#e89a0c}.ds-flag{position:absolute;top:7px;padding:1px 5px;border-radius:2px;background:#16191c;color:#fff;font:600 0.75rem/1.25 'Barlow Condensed',Barlow,sans-serif;letter-spacing:0.02em}"
+    },
+    {
+      "name": "Ticket Header",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Source sentence, heading with struck before-time and red after-time, the saving line.",
+      "html": "<header class=\"ds-ticket\"><p class=\"ds-src\">Example: Slow checkout. Recorded from the demo shop.</p><h1 class=\"ds-title\">storefront POST /checkout <span class=\"ds-time\"><s>405 ms</s> <span class=\"ds-to\">to</span> 344 ms</span></h1><p class=\"ds-line\"><strong>61 ms faster (15%)</strong> if shipping carrier rate lookup took no time.</p></header>",
+      "css": ".ds-ticket{display:grid;gap:6px;padding:18px 20px 16px;background:#fff;border-bottom:1px solid #c3cbd0;font:400 0.9375rem/1.45 Barlow,sans-serif;color:#4a5258}.ds-src{margin:0;color:#626b72;font-size:0.8125rem}.ds-title{margin:0;color:#16191c;font:600 2.25rem/1.05 'Barlow Condensed',Barlow,sans-serif;letter-spacing:-0.01em}.ds-time{color:#c8102e;font-variant-numeric:tabular-nums;white-space:nowrap}.ds-time s{color:#626b72;font-size:0.7em;text-decoration-thickness:2px}.ds-to{color:#626b72;font:500 0.9375rem Barlow,sans-serif}.ds-line{margin:0}.ds-line strong{color:#16191c;font-weight:600}"
+    },
+    {
+      "name": "Ink Stamp",
+      "kind": "custom",
+      "refersTo": "error-stamp",
+      "description": "Applied mark and error message box: ink border, no colour.",
+      "html": "<span class=\"ds-stamp\">Applied</span> <div class=\"ds-errbox\">This file could not be read: no spans found.</div>",
+      "css": ".ds-stamp{display:inline-block;padding:2px 7px;border:1.5px solid #16191c;border-radius:2px;font:600 0.8125rem/1.2 'Barlow Condensed',Barlow,sans-serif;color:#16191c}.ds-errbox{margin-top:8px;padding:8px 10px;border:1.5px solid #16191c;border-radius:6px;color:#16191c;font:500 0.9375rem Barlow,sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Expediting Pass",
+    "overview": "A request is a ticket at the kitchen pass, and it goes out when its slowest dish is ready. Longpole is drawn as that pass: white ticket stock laid on a cool stainless ground, a dark graphite ticket rail across the top, and two-colour impact-printer ink. Everything prints in black. The one chain of work the request waited on prints in red, and nothing else is allowed to.\n\nThe system is dense and quiet on purpose. Rows are 30px, panels divide with hairline seams, and colour is withheld from almost every mark so that the red chain reads at a glance down the rail. Service identity lives in a small muted station tab at the start of each row and never spreads to the bars. Slack, the time a span sat ready before anyone needed it, is the only other hue: a thin heat-lamp amber tail. Errors do not get a colour at all; they are an ink stamp and a hatched bar, the way a kitchen marks an 86.\n\nThe interface rejects the trace viewer's rainbow of service-coloured bars where every span shouts equally, drop shadows and floating cards, and easing glides. The single piece of motion is mechanical: when a what-if is applied, bars step along the rail in four short jumps, like tickets pushed down the pass.",
+    "keyCharacteristics": [
+      "Black ink for everything; red only for the critical path; amber only for slack tails.",
+      "Station-tab colours identify services and do nothing else.",
+      "Flat panels on a stainless ground, divided by 1px hairlines. No shadows.",
+      "Barlow Condensed 600 for times, durations and the verdict; Barlow for interface text; tabular figures throughout.",
+      "One motion: stepped bar movement (four steps over 180ms) on a what-if."
+    ],
+    "rules": [
+      {
+        "name": "The Long Pole Rule",
+        "body": "Red marks the critical path and nothing else: path bars, path durations, the left rule, the ticket time. Never use it for errors, warnings, buttons, links, selection state or emphasis.",
+        "section": "colors"
+      },
+      {
+        "name": "The Station Tab Rule",
+        "body": "Service colours mark which service a span belongs to and nothing else. Bars stay ink-grey unless they are on the path or errored; a service never colours its bars.",
+        "section": "colors"
+      },
+      {
+        "name": "The Heat Lamp Rule",
+        "body": "Amber is for slack tails. It is not a warning colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Printed Figure Rule",
+        "body": "Times, durations and the verdict line are set in Barlow Condensed 600. Every number in the app uses tabular figures (set on the body), so columns of durations line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "No labels stacked above headings: no eyebrows, no uppercase tracked captions. A heading stands on its own; context goes in a sentence beside or below it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Seam Rule",
+        "body": "Panels divide with 1px seams, never shadows. A surface that needs separation gets a seam or a step in ground tone.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every bar ink-grey (bar-grey) unless it is on the critical path, errored or selected.",
+      "**Do** mark the critical path in three ways at once: red own-time on the bar, the 3px red rule in the left gutter, and the red duration, so it is never colour-only.",
+      "**Do** show an error as an ink stamp and a hatched bar, with the word Error.",
+      "**Do** set times, durations and the verdict in Barlow Condensed 600 with tabular figures.",
+      "**Do** divide surfaces with 1px seams on a stainless ground.",
+      "**Do** step bars four times over 180ms when a what-if is applied, and nothing more."
+    ],
+    "donts": [
+      "**Don't** use red for anything but the critical path: not for errors, destructive actions, alerts, links or selection.",
+      "**Don't** use amber for anything but slack tails.",
+      "**Don't** colour bars, text or backgrounds by service; station tabs are the only place service colour appears.",
+      "**Don't** add drop shadows, glows or floating cards.",
+      "**Don't** stack a label, eyebrow or uppercase caption above a heading.",
+      "**Don't** ease or animate state changes beyond the stepped bar move."
+    ]
+  }
+}

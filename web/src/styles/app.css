@@ -299,7 +299,7 @@ textarea:focus-visible {
 }
 
 .primary-button:hover:not(:disabled) {
-  background: #2e3338;
+  background: var(--ink-hover);
 }
 
 .primary-button:disabled {
@@ -595,7 +595,7 @@ textarea:focus-visible {
 }
 
 .row:hover {
-  background: #f6f8f9;
+  background: var(--row-hover);
 }
 
 .row.is-highlight {
@@ -689,7 +689,6 @@ textarea:focus-visible {
 
 .row.is-critical .dur {
   color: var(--red);
-  font-weight: 500;
 }
 
 .track {
@@ -736,11 +735,11 @@ textarea:focus-visible {
 }
 
 .bar.is-error .own {
-  background: repeating-linear-gradient(135deg, var(--red) 0 3px, #8e0b20 3px 6px);
+  background: repeating-linear-gradient(135deg, var(--red) 0 3px, var(--red-deep) 3px 6px);
 }
 
 .bar.on-path.is-error {
-  background: repeating-linear-gradient(135deg, var(--red-tint) 0 3px, #eaa9b4 3px 6px);
+  background: repeating-linear-gradient(135deg, var(--red-tint) 0 3px, var(--red-stripe) 3px 6px);
 }
 
 .bar.is-detached {
