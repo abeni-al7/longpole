@@ -2,3 +2,17 @@ node_modules/
 dist/
 *.log
 .impeccable/review/
+
+# kept out of the repo
+.env
+.env.*
+!.env.example
+.DS_Store
+.rederive/
+coverage/
+*.tsbuildinfo
+.impeccable/questions/
+.impeccable/mocks/
+**/.impeccable/questions/
+**/.impeccable/mocks/
+**/.impeccable/review/
