@@ -1,7 +1,7 @@
 export * from './model.ts'
 export { readTraces, MAX_SPANS, MAX_TEXT_BYTES, type ReadResult } from './read/index.ts'
 export { buildTree, SYNTHETIC_ID, type Node, type Tree } from './tree.ts'
-export { buildModel, combine, replay, selfTime, slack, type Model, type Times, type WhatIf } from './schedule.ts'
+export { buildModel, combine, predsUnder, replay, selfTime, slack, type Model, type Times, type WhatIf } from './schedule.ts'
 export { criticalPath, type CriticalPath, type Segment } from './critical.ts'
 export { displayName, findFindings, normaliseQuery, pathTotal, spanLabel, type Finding, type FindingKind } from './findings.ts'
 export { analyze, runWhatIf, servicesOn, type Analysis, type Lever, type ServiceShare, type WhatIfResult } from './analyze.ts'

@@ -267,12 +267,15 @@ textarea:focus-visible {
   height: 8px;
   margin-left: 6px;
   border-radius: 50%;
-  background: var(--red);
+  background: var(--ink);
   vertical-align: middle;
 }
 
 .error {
-  color: var(--red);
+  padding: 8px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  color: var(--ink);
   font-weight: 500;
 }
 
@@ -413,6 +416,12 @@ textarea:focus-visible {
   max-width: 90ch;
 }
 
+.ticket-verdict {
+  color: var(--ink);
+  font: 600 var(--step-1) / 1.3 var(--font-ticket);
+  letter-spacing: 0.005em;
+}
+
 .ticket-line strong {
   color: var(--ink);
   font-weight: 600;
@@ -512,8 +521,37 @@ textarea:focus-visible {
 
 .axis-label {
   grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 0 10px 6px;
   font-weight: 500;
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  font-weight: 400;
+}
+
+.key-red,
+.key-lamp {
+  display: inline-block;
+  width: 14px;
+  border-radius: 1px;
+}
+
+.key-red {
+  height: 8px;
+  background: var(--red);
+}
+
+.key-lamp {
+  height: 4px;
+  margin-left: 8px;
+  background: var(--lamp);
 }
 
 .axis-track {
@@ -630,9 +668,23 @@ textarea:focus-visible {
 .dur {
   margin-left: auto;
   padding-left: 8px;
-  color: var(--ink-3);
-  font-size: var(--step--1);
+  color: var(--ink-2);
+  font: 600 var(--step-0) / 1 var(--font-ticket);
   white-space: nowrap;
+}
+
+/* On phones the duration moves out of the name column and onto the track. */
+.dur-track {
+  display: none;
+  position: absolute;
+  top: 8px;
+  color: var(--ink-2);
+  font: 600 0.75rem / 1.2 var(--font-ticket);
+  white-space: nowrap;
+}
+
+.row.is-critical .dur-track {
+  color: var(--red);
 }
 
 .row.is-critical .dur {
@@ -683,6 +735,10 @@ textarea:focus-visible {
   background: repeating-linear-gradient(135deg, var(--bar-strong) 0 3px, var(--bar) 3px 6px);
 }
 
+.bar.is-error .own {
+  background: repeating-linear-gradient(135deg, var(--red) 0 3px, #8e0b20 3px 6px);
+}
+
 .bar.on-path.is-error {
   background: repeating-linear-gradient(135deg, var(--red-tint) 0 3px, #eaa9b4 3px 6px);
 }
@@ -710,16 +766,19 @@ textarea:focus-visible {
   top: 7px;
   padding: 1px 5px;
   border-radius: 2px;
-  background: var(--red);
+  background: var(--ink);
   color: var(--stock);
-  font: 600 0.6875rem / 1.35 var(--font);
+  font: 600 0.75rem / 1.25 var(--font-ticket);
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
 .flag-quiet {
+  top: 10px;
+  padding: 0 4px;
   background: transparent;
-  color: var(--ink-3);
-  font-weight: 500;
+  color: var(--ink-2);
+  font: 500 0.6875rem / 10px var(--font);
 }
 
 /* ---------- Expo (inspector) ---------- */
@@ -807,29 +866,46 @@ textarea:focus-visible {
 
 .finding.is-open {
   border-color: var(--ink);
-  box-shadow: 0 2px 8px -2px rgb(22 25 28 / 0.18);
+}
+
+.finding.is-moot {
+  background: var(--steel);
+}
+
+.finding.is-moot .finding-title,
+.finding.is-moot .saving {
+  color: var(--ink-3);
+}
+
+.finding-note {
+  color: var(--ink-2);
+  font-size: var(--step--1);
+}
+
+.applied {
+  padding: 2px 7px;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  font: 600 0.8125rem / 1.2 var(--font-ticket);
+  white-space: nowrap;
 }
 
 .finding-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
   gap: 10px;
 }
 
-.finding-kind {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.finding-icon {
+  display: inline-grid;
+  place-items: center;
+  height: 1.3em;
   color: var(--ink-2);
-  font: 500 var(--step--1) / 1 var(--font);
-}
-
-.kind-error {
-  color: var(--red);
 }
 
 .saving {
+  padding-top: 1px;
   font: 600 var(--step-1) / 1 var(--font-ticket);
   color: var(--red);
   white-space: nowrap;
@@ -905,6 +981,7 @@ textarea:focus-visible {
 }
 
 .span-service {
+  margin-top: 2px;
   color: var(--ink-3);
   font-size: var(--step--1);
 }
@@ -960,7 +1037,7 @@ textarea:focus-visible {
 
 .whatif-control input {
   flex: 1;
-  accent-color: var(--red);
+  accent-color: var(--ink);
   height: 24px;
 }
 
@@ -1068,14 +1145,20 @@ textarea:focus-visible {
 }
 
 .err-count {
-  color: var(--red);
+  color: var(--ink-2);
 }
 
 /* ---------- Smaller screens ---------- */
 
 @media (max-width: 1100px) {
   .pass {
-    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  .row,
+  .axis {
+    grid-template-columns: 12px minmax(260px, 38%) 1fr;
+    padding-right: 32px;
   }
 }
 
@@ -1119,12 +1202,20 @@ textarea:focus-visible {
 
   .row,
   .axis {
-    grid-template-columns: 6px 56% 1fr;
+    grid-template-columns: 6px 50% 1fr;
     padding-right: 12px;
   }
 
   .dur {
-    font-size: 0.75rem;
+    display: none;
+  }
+
+  .dur-track {
+    display: block;
+  }
+
+  .key {
+    display: none;
   }
 
   .tick:nth-child(even) {

@@ -4,7 +4,7 @@
 import type { CriticalPath } from './critical.ts'
 import { list, ms, percent, plural } from './format.ts'
 import type { Span } from './model.ts'
-import { combine, replay, selfTime, type Model, type WhatIf } from './schedule.ts'
+import { replay, selfTime, type Model, type WhatIf } from './schedule.ts'
 
 export type FindingKind = 'sequential' | 'repeated' | 'retry' | 'own-work' | 'error'
 
@@ -109,20 +109,21 @@ export function findFindings(model: Model, path: CriticalPath): Finding[] {
   }
 
   // Own work on the critical path: time a span spent that was not a call it made.
-  // Counted after the retries above are fixed, so a backoff is not counted twice.
-  const afterRetries = combine(...retries)
-  const baseline = pathTotal(model, afterRetries)
+  // The pause before a retry is not work, so it keeps its length here; the retry
+  // finding above accounts for it.
+  const pauses = new Set<number>()
+  for (const r of retries) r.noGap?.forEach((c) => pauses.add(c))
   for (const i of path.own.keys()) {
     if (!model.plan.waited[i]!.length || (i === 0 && model.tree.syntheticRoot)) continue
-    const whatIf = combine(afterRetries, { scale: new Map([[i, 0]]) })
-    const saving = baseline - pathTotal(model, whatIf)
+    const whatIf: WhatIf = { scale: new Map([[i, 0]]), keepGap: pauses }
+    const saving = gain(whatIf)
     if (!worthIt(saving) || saving < total * 0.05) continue
     const firstCall = model.plan.waited[i]![0]!
     const before = model.plan.preds[firstCall]!.length ? 0 : model.plan.gap[firstCall]!
     findings.push({
       kind: 'own-work',
       title: `${label(i)} spent ${ms(saving)} on its own work`,
-      detail: `${ms(saving)} of the request (${percent(saving, total)}) was ${label(i)} working, not waiting on a call it made${retries.length ? ' (not counting the pauses before retries)' : ''}${before >= saving * 0.5 ? `; ${ms(before)} of it came before its first call, which often means waiting for a connection, a lock or a queue` : ''}. All of its own time is ${ms(selfTime(model, i))}.`,
+      detail: `${ms(saving)} of the request (${percent(saving, total)}) was ${label(i)} working, not waiting on a call it made${pauses.size ? ' (not counting the pauses before retries)' : ''}${before >= saving * 0.5 ? `; ${ms(before)} of it came before its first call, which often means waiting for a connection, a lock or a queue` : ''}. All of its own time is ${ms(selfTime(model, i))}.`,
       spans: [i],
       parent: null,
       saving,

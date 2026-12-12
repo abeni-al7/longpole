@@ -2,6 +2,7 @@ import { FolderOpen, Radio } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   analyze,
+  ms,
   readTraces,
   runWhatIf,
   spanLabel,
@@ -267,7 +268,7 @@ export function App() {
         after={after}
         services={result ? servicesFrom(analysis, result.path.own) : analysis.services}
         colours={colours}
-        spans={analysis.model.nodes.length - (analysis.model.tree.syntheticRoot ? 1 : 0)}
+        verdict={verdictFor(analysis)}
         source={sourceText}
         onReset={() => {
           setScenario(null)
@@ -319,11 +320,23 @@ export function App() {
             setScenario({ kind: 'span', node: selected, pct })
           }}
           colours={colours}
+          whatIf={whatIf}
+          applied={scenario?.kind === 'finding' ? scenario.index : null}
           summary={() => summaryMarkdown(analysis)}
         />
       </main>
     </div>
   )
+}
+
+// One line: how long the request took and what it mostly waited on.
+function verdictFor(analysis: Analysis): string {
+  const spans = analysis.model.nodes.length - (analysis.model.tree.syntheticRoot ? 1 : 0)
+  const top = [...analysis.path.own].filter(([, own]) => own > 0).sort((a, b) => b[1] - a[1]).slice(0, 2)
+  if (!top.length) return `${spans} spans, none of them on a critical path.`
+  const named = top.map(([i, own]) => `${spanLabel(analysis.model, i)} (${ms(own)})`)
+  const errors = [...analysis.path.onPath].filter((i) => analysis.model.nodes[i]!.span.error).length
+  return `Mostly waiting on ${named.join(', then ')}. ${spans} spans${errors ? `, ${errors} failed on the path` : ''}.`
 }
 
 function servicesFrom(analysis: Analysis, own: Map<number, number>) {

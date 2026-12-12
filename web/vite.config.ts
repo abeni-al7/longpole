@@ -6,7 +6,8 @@ import react from '@vitejs/plugin-react'
 // Render (VITE_LONGPOLE_API).
 export default defineConfig({
   plugins: [react()],
-  server: { proxy: { '/api': { target: 'http://127.0.0.1:8791', changeOrigin: true } } },
+  // The core package lives beside web; watch it too so edits reload.
+  server: { watch: { ignored: ['!**/core/src/**'] }, fs: { allow: ['..'] }, proxy: { '/api': { target: 'http://127.0.0.1:8791', changeOrigin: true } } },
   build: { outDir: 'dist', emptyOutDir: true, sourcemap: false },
   test: { environment: 'node', include: ['test/**/*.test.ts'] },
 })

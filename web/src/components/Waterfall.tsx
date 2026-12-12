@@ -54,6 +54,8 @@ export function Waterfall({ analysis, view, ghost, removed, selected, highlight,
   const x = (t: number) => `${(t / domain) * 100}%`
   const w = (a: number, b: number) => `max(2px, ${((b - a) / domain) * 100}%)`
 
+  const anySlack = useMemo(() => view.slack.some((v, i) => v > 0.5 && !nodes[i]!.detached), [view, nodes])
+
   const own = useMemo(() => {
     const by = new Map<number, Segment[]>()
     for (const s of view.path.segments) by.set(s.node, [...(by.get(s.node) ?? []), s])
@@ -123,7 +125,17 @@ export function Waterfall({ analysis, view, ghost, removed, selected, highlight,
   return (
     <section className="rail-panel" aria-label="Waterfall">
       <div className="axis" aria-hidden="true">
-        <span className="axis-label">Span</span>
+        <span className="axis-label">
+          Span
+          <span className="key">
+            <span className="key-red" /> waited on
+            {anySlack && (
+              <>
+                <span className="key-lamp" /> could wait
+              </>
+            )}
+          </span>
+        </span>
         <span className="axis-track">
           {ticks(domain).map((t) => (
             <span key={t} className="tick" style={{ left: x(t) }}>
@@ -213,11 +225,22 @@ export function Waterfall({ analysis, view, ghost, removed, selected, highlight,
                   {slack > 0.5 && !node.detached && (
                     <span className="lamp" style={{ left: x(end), width: w(end, end + slack) }} />
                   )}
+                  {!gone && !span.error && !node.detached && (
+                    <span className="dur-track" style={end / domain > 0.8 ? { right: `calc(${100 - (start / domain) * 100}% + 4px)` } : { left: `calc(${x(end)} + 4px)` }}>
+                      {ms(end - start)}
+                    </span>
+                  )}
                   {!gone && (span.error || node.detached) && (
                     <span
                       className={`flag${span.error ? '' : ' flag-quiet'}`}
-                      // Near the right edge the flag sits before the bar instead.
-                      style={end / domain > 0.8 ? { right: `calc(${100 - (start / domain) * 100}% + 6px)` } : { left: `calc(${x(end)} + 6px)` }}
+                      // Inside a wide bar, after a short one, or before one near the right edge.
+                      style={
+                        (end - start) / domain > 0.15
+                          ? { left: `calc(${x(start)} + 6px)` }
+                          : end / domain > 0.8
+                            ? { right: `calc(${100 - (start / domain) * 100}% + 6px)` }
+                            : { left: `calc(${x(end)} + 6px)` }
+                      }
                     >
                       {span.error ? 'Error' : 'not awaited'}
                     </span>

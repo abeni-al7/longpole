@@ -53,6 +53,9 @@ export interface WhatIf {
   together?: readonly (readonly number[])[]
   // Spans whose gap (the wait before them) is removed, such as a retry's backoff.
   noGap?: ReadonlySet<number>
+  // Spans whose gap keeps its length when their parent's own work is scaled,
+  // such as the pause before a retry, which is not work.
+  keepGap?: ReadonlySet<number>
 }
 
 // Several what-ifs applied at once.
@@ -60,15 +63,17 @@ export function combine(...all: (WhatIf | null)[]): WhatIf {
   const scale = new Map<number, number>()
   const remove = new Set<number>()
   const noGap = new Set<number>()
+  const keepGap = new Set<number>()
   const together: number[][] = []
   for (const w of all) {
     if (!w) continue
     w.scale?.forEach((k, i) => scale.set(i, Math.min(k, scale.get(i) ?? 1)))
     w.remove?.forEach((i) => remove.add(i))
     w.noGap?.forEach((i) => noGap.add(i))
+    w.keepGap?.forEach((i) => keepGap.add(i))
     w.together?.forEach((g) => together.push([...g]))
   }
-  return { scale, remove, noGap, together }
+  return { scale, remove, noGap, keepGap, together }
 }
 
 export function buildModel(tree: Tree): Model {
@@ -153,6 +158,7 @@ export function replay(model: Model, whatIf: WhatIf = {}): Times {
   const scale = whatIf.scale ?? new Map<number, number>()
   const remove = whatIf.remove ?? new Set<number>()
   const noGap = whatIf.noGap ?? new Set<number>()
+  const keepGap = whatIf.keepGap ?? new Set<number>()
   // A grouped sibling borrows the first member's predecessors and gap.
   const leader = new Map<number, number>()
   for (const group of whatIf.together ?? []) for (const m of group.slice(1)) leader.set(m, group[0]!)
@@ -164,7 +170,7 @@ export function replay(model: Model, whatIf: WhatIf = {}): Times {
       const from = leader.get(c) ?? c
       const preds = plan.preds[from]!
       const goneToo = removed || remove.has(c)
-      const gap = goneToo || noGap.has(c) ? 0 : plan.gap[from]! * k
+      const gap = goneToo || noGap.has(c) ? 0 : plan.gap[from]! * (keepGap.has(c) ? 1 : k)
       const anchor = preds.length ? Math.max(...preds.map((q) => times.end[q]!)) : startAt
       run(c, anchor + gap, goneToo)
     }
@@ -190,11 +196,20 @@ export function selfTime(model: Model, i: number): number {
   return own
 }
 
+// Who each span waits for under a what-if: a grouped sibling waits for what the
+// first member of its group waits for.
+export function predsUnder(model: Model, whatIf: WhatIf = {}): readonly (readonly number[])[] {
+  if (!whatIf.together?.length) return model.plan.preds
+  const preds = [...model.plan.preds]
+  for (const group of whatIf.together) for (const m of group.slice(1)) preds[m] = model.plan.preds[group[0]!]!
+  return preds
+}
+
 // How much later each span could have ended without delaying the request (the
 // critical path method's total float). Gaps and tails are read from the times
 // given, so this holds for a what-if replay too, where a gap may be removed or a
 // parent's own work scaled.
-export function slack(model: Model, times: Times): Float64Array {
+export function slack(model: Model, times: Times, preds: readonly (readonly number[])[] = model.plan.preds): Float64Array {
   const n = model.nodes.length
   const latestEnd = new Float64Array(n).fill(Infinity)
   const { plan } = model
@@ -210,12 +225,12 @@ export function slack(model: Model, times: Times): Float64Array {
     // Children are visited successors first; start times alone cannot order a
     // removed (zero-length) span and the one that followed it at the same instant.
     for (const c of waited) latestEnd[c] = deadline
-    for (const c of successorsFirst(waited, plan.preds)) {
+    for (const c of successorsFirst(waited, preds)) {
       const latestStart = latestEnd[c]! - (times.end[c]! - times.start[c]!)
       let ready = times.start[p]!
-      for (const q of plan.preds[c]!) ready = Math.max(ready, times.end[q]!)
+      for (const q of preds[c]!) ready = Math.max(ready, times.end[q]!)
       const gap = Math.max(0, times.start[c]! - ready)
-      for (const q of plan.preds[c]!) latestEnd[q] = Math.min(latestEnd[q]!, latestStart - gap)
+      for (const q of preds[c]!) latestEnd[q] = Math.min(latestEnd[q]!, latestStart - gap)
     }
   }
   const out = new Float64Array(n)

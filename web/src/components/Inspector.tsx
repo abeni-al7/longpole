@@ -7,8 +7,10 @@ import {
   percent,
   selfTime,
   type Analysis,
+  combine,
   type Finding,
   type FindingKind,
+  type WhatIf,
 } from '@longpole/core'
 import { Copy } from './Copy'
 import type { View } from './Waterfall'
@@ -26,6 +28,9 @@ interface Props {
   faster: number
   onFaster: (pct: number) => void
   colours: Map<string, string>
+  // The what-if applied now, and which finding it came from, if any.
+  whatIf: WhatIf | null
+  applied: number | null
   summary: () => string
 }
 
@@ -73,8 +78,19 @@ const KIND: Record<FindingKind, { icon: ReactNode; word: string }> = {
   error: { icon: <CircleAlert size={16} />, word: 'Error' },
 }
 
-function Findings({ analysis, finding, onFinding, summary }: Props) {
-  const { findings, total } = analysis
+function Findings({ analysis, view, finding, onFinding, summary, whatIf, applied }: Props) {
+  const { findings, model } = analysis
+  // While a what-if is applied, every other finding is measured on top of it.
+  const total = whatIf ? pathTotal(model, whatIf) : analysis.total
+  const savings = useMemo(
+    () =>
+      findings.map((f, i) => {
+        if (!whatIf || i === applied) return f.saving
+        if (!f.whatIf) return 0
+        return Math.max(0, total - pathTotal(model, combine(whatIf, f.whatIf)))
+      }),
+    [findings, model, whatIf, applied, total],
+  )
   return (
     <div className="findings">
       {findings.length === 0 ? (
@@ -83,30 +99,45 @@ function Findings({ analysis, finding, onFinding, summary }: Props) {
         </p>
       ) : (
         <ol className="finding-list" aria-label="Findings, biggest saving first; j and k move between them">
-          {findings.map((f, i) => (
-            <li key={i}>
-              <button
-                type="button"
-                className={`finding${finding === i ? ' is-open' : ''}`}
-                aria-expanded={finding === i}
-                onClick={() => onFinding(i)}
-              >
-                <span className="finding-head">
-                  <span className={`finding-kind kind-${f.kind}`}>
-                    {KIND[f.kind].icon}
-                    {KIND[f.kind].word}
+          {findings.map((f, i) => {
+            const isApplied = whatIf !== null && i === applied
+            const offPath = !isApplied && f.kind !== 'error' && f.spans.every((s) => !view.path.onPath.has(s))
+            const saving = savings[i]!
+            return (
+              <li key={i}>
+                <button
+                  type="button"
+                  className={`finding${finding === i ? ' is-open' : ''}${offPath || (whatIf && !isApplied && saving < 0.5 && f.saving > 0) ? ' is-moot' : ''}`}
+                  aria-expanded={finding === i}
+                  onClick={() => onFinding(i)}
+                >
+                  <span className="finding-head">
+                    <span className={`finding-icon kind-${f.kind}`} title={KIND[f.kind].word}>
+                      {KIND[f.kind].icon}
+                      <span className="visually-hidden">{KIND[f.kind].word}:</span>
+                    </span>
+                    <span className="finding-title">{f.title}</span>
+                    {isApplied ? (
+                      <span className="applied">Applied</span>
+                    ) : (
+                      f.saving > 0 && (
+                        <span className="saving">
+                          <span className="num">{ms(saving)}</span>{' '}
+                          <span className="saving-share">{percent(saving, total)}</span>
+                        </span>
+                      )
+                    )}
                   </span>
-                  {f.saving > 0 && (
-                    <span className="saving">
-                      <span className="num">{ms(f.saving)}</span> <span className="saving-share">{percent(f.saving, total)}</span>
+                  {whatIf && !isApplied && f.saving > 0 && Math.abs(saving - f.saving) > Math.max(1000, f.saving * 0.1) && (
+                    <span className="finding-note">
+                      {saving < 0.5 ? 'Saves nothing more on top of the change shown.' : `${ms(f.saving)} on its own; ${ms(saving)} on top of the change shown.`}
                     </span>
                   )}
-                </span>
-                <span className="finding-title">{f.title}</span>
-                {finding === i && <FindingDetail finding={f} analysis={analysis} />}
-              </button>
-            </li>
-          ))}
+                  {finding === i && <FindingDetail finding={f} analysis={analysis} />}
+                </button>
+              </li>
+            )
+          })}
         </ol>
       )}
       <div className="findings-foot">
@@ -156,8 +187,8 @@ function SpanPanel({ analysis, view, selected, faster, onFaster, colours }: Prop
       <div className="span-head">
         <span className="station station-lg" style={{ background: colours.get(span.service) ?? 'var(--bar)' }} aria-hidden="true" />
         <div>
-          <p className="span-service">{span.service || 'Whole trace'}</p>
           <h2 className="span-name">{displayName(span)}</h2>
+          <p className="span-service">{span.service ? `in ${span.service}` : 'the whole trace'}</p>
         </div>
       </div>
       <p className={`span-status${critical ? ' is-critical' : ''}`}>

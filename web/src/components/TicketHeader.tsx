@@ -8,12 +8,12 @@ interface Props {
   after: { total: number; label: string; moved: string | null } | null
   services: ServiceShare[]
   colours: Map<string, string>
-  spans: number
+  verdict: string
   source: string
   onReset: () => void
 }
 
-export function TicketHeader({ title, total, after, services, colours, spans, source, onReset }: Props) {
+export function TicketHeader({ title, total, after, services, colours, verdict, source, onReset }: Props) {
   const shown = after?.total ?? total
   const saved = total - shown
   return (
@@ -48,9 +48,7 @@ export function TicketHeader({ title, total, after, services, colours, spans, so
             </button>
           </p>
         ) : (
-          <p className="ticket-line">
-            {spans} spans. The red chain is what the request waited on; amber shows how long other work sat ready before anyone needed it.
-          </p>
+          <p className="ticket-line ticket-verdict">{verdict}</p>
         )}
       </div>
       <div className="pole-bar" aria-label="Time on the critical path by service">

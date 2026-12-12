@@ -174,3 +174,17 @@ describe('slack after a what-if', () => {
     for (const i of r.path.onPath) expect(r.slack[i]).toBeLessThan(1)
   })
 })
+
+describe('slack when calls are started together', () => {
+  it('gives the shorter call slack once it no longer runs first', () => {
+    const a = run([
+      { id: 'root', start: 0, end: 100 },
+      { id: 'stock', service: 'inventory', name: 'GET /stock', parent: 'root', start: 0, end: 30 },
+      { id: 'quote', service: 'shipping', name: 'GET /quote', parent: 'root', start: 30, end: 100 },
+    ])
+    const seq = a.findings.find((f) => f.kind === 'sequential')!
+    const r = runWhatIf(a, seq.whatIf!)
+    expect(ms(r.total)).toBe(70)
+    expect(ms(r.slack[idx(a, 'GET /stock')]!)).toBe(40)
+  })
+})

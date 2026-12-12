@@ -3,7 +3,7 @@
 import { criticalPath, type CriticalPath } from './critical.ts'
 import { findFindings, spanLabel, type Finding } from './findings.ts'
 import type { Trace } from './model.ts'
-import { buildModel, replay, selfTime, slack, type Model, type Times, type WhatIf } from './schedule.ts'
+import { buildModel, predsUnder, replay, selfTime, slack, type Model, type Times, type WhatIf } from './schedule.ts'
 import { buildTree } from './tree.ts'
 
 export interface Lever {
@@ -77,7 +77,7 @@ export function runWhatIf(analysis: Analysis, whatIf: WhatIf): WhatIfResult {
   const times = replay(analysis.model, whatIf)
   const path = criticalPath(analysis.model, times)
   const joined = [...path.own.keys()].filter((i) => !analysis.path.own.has(i))
-  return { times, path, slack: slack(analysis.model, times), total: path.total, joined }
+  return { times, path, slack: slack(analysis.model, times, predsUnder(analysis.model, whatIf)), total: path.total, joined }
 }
 
 export function servicesOn(model: Model, path: CriticalPath): ServiceShare[] {
