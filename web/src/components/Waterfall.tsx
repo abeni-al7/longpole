@@ -233,13 +233,11 @@ export function Waterfall({ analysis, view, ghost, removed, selected, highlight,
                   {!gone && (span.error || node.detached) && (
                     <span
                       className={`flag${span.error ? '' : ' flag-quiet'}`}
-                      // Inside a wide bar, after a short one, or before one near the right edge.
+                      // After the bar, or before it when the bar ends near the right edge.
                       style={
-                        (end - start) / domain > 0.15
-                          ? { left: `calc(${x(start)} + 6px)` }
-                          : end / domain > 0.8
-                            ? { right: `calc(${100 - (start / domain) * 100}% + 6px)` }
-                            : { left: `calc(${x(end)} + 6px)` }
+                        end / domain > 0.8
+                          ? { right: `calc(${100 - (start / domain) * 100}% + 6px)` }
+                          : { left: `calc(${x(end)} + 6px)` }
                       }
                     >
                       {span.error ? 'Error' : 'not awaited'}

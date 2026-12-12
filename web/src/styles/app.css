@@ -774,11 +774,9 @@ textarea:focus-visible {
 }
 
 .flag-quiet {
-  top: 10px;
-  padding: 0 4px;
   background: transparent;
   color: var(--ink-2);
-  font: 500 0.6875rem / 10px var(--font);
+  font-weight: 500;
 }
 
 /* ---------- Expo (inspector) ---------- */
@@ -907,7 +905,7 @@ textarea:focus-visible {
 .saving {
   padding-top: 1px;
   font: 600 var(--step-1) / 1 var(--font-ticket);
-  color: var(--red);
+  color: var(--ink);
   white-space: nowrap;
 }
 

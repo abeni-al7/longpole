@@ -86,5 +86,6 @@ cd examples/shop && uv run python record.py http://127.0.0.1:8791 ../../web/src/
 
 ```sh
 cd core && npx vitest run        # readers, tree, replay, critical path, findings, slack
+cd web && npx vitest run         # axis ticks, service colours
 cd server && go test ./...       # API, limits, tokens, OTLP decoding; Postgres store with TEST_DATABASE_URL
 ```

@@ -180,11 +180,14 @@ describe('slack when calls are started together', () => {
     const a = run([
       { id: 'root', start: 0, end: 100 },
       { id: 'stock', service: 'inventory', name: 'GET /stock', parent: 'root', start: 0, end: 30 },
-      { id: 'quote', service: 'shipping', name: 'GET /quote', parent: 'root', start: 30, end: 100 },
+      { id: 'quote', service: 'shipping', name: 'GET /quote', parent: 'root', start: 30, end: 80 },
+      { id: 'charge', service: 'payments', name: 'POST /charge', parent: 'root', start: 80, end: 100 },
     ])
-    const seq = a.findings.find((f) => f.kind === 'sequential')!
-    const r = runWhatIf(a, seq.whatIf!)
+    const r = runWhatIf(a, { together: [[idx(a, 'GET /stock'), idx(a, 'GET /quote')]] })
     expect(ms(r.total)).toBe(70)
-    expect(ms(r.slack[idx(a, 'GET /stock')]!)).toBe(40)
+    // The charge still waits for both calls, so the stock call can only slip
+    // until the quote is done.
+    expect(ms(r.slack[idx(a, 'GET /stock')]!)).toBe(20)
+    expect(ms(r.times.start[idx(a, 'POST /charge')]!)).toBe(50)
   })
 })

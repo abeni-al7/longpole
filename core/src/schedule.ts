@@ -159,16 +159,17 @@ export function replay(model: Model, whatIf: WhatIf = {}): Times {
   const remove = whatIf.remove ?? new Set<number>()
   const noGap = whatIf.noGap ?? new Set<number>()
   const keepGap = whatIf.keepGap ?? new Set<number>()
-  // A grouped sibling borrows the first member's predecessors and gap.
+  // A grouped sibling borrows the first member's gap (and, in predsUnder, its predecessors).
   const leader = new Map<number, number>()
   for (const group of whatIf.together ?? []) for (const m of group.slice(1)) leader.set(m, group[0]!)
+  const allPreds = predsUnder(model, whatIf)
 
   const run = (i: number, startAt: number, removed: boolean): void => {
     times.start[i] = startAt
     const k = removed ? 0 : (scale.get(i) ?? 1)
     const placeChild = (c: number) => {
       const from = leader.get(c) ?? c
-      const preds = plan.preds[from]!
+      const preds = allPreds[c]!
       const goneToo = removed || remove.has(c)
       const gap = goneToo || noGap.has(c) ? 0 : plan.gap[from]! * (keepGap.has(c) ? 1 : k)
       const anchor = preds.length ? Math.max(...preds.map((q) => times.end[q]!)) : startAt
@@ -196,12 +197,22 @@ export function selfTime(model: Model, i: number): number {
   return own
 }
 
-// Who each span waits for under a what-if: a grouped sibling waits for what the
-// first member of its group waits for.
+// Who each span waits for under a what-if. Grouped siblings start together, so a
+// member waits for what the first member waited for, and anything that waited
+// on one member (they used to run one after another) now waits on all of them.
 export function predsUnder(model: Model, whatIf: WhatIf = {}): readonly (readonly number[])[] {
-  if (!whatIf.together?.length) return model.plan.preds
-  const preds = [...model.plan.preds]
-  for (const group of whatIf.together) for (const m of group.slice(1)) preds[m] = model.plan.preds[group[0]!]!
+  const groups = whatIf.together ?? []
+  if (!groups.length) return model.plan.preds
+  const preds = model.plan.preds.map((p) => [...p])
+  const groupOf = new Map<number, readonly number[]>()
+  for (const g of groups) for (const m of g) groupOf.set(m, g)
+  for (const g of groups) for (const m of g.slice(1)) preds[m] = [...model.plan.preds[g[0]!]!]
+  for (let s = 0; s < preds.length; s++) {
+    if (groupOf.has(s)) continue
+    const out = new Set<number>()
+    for (const q of preds[s]!) for (const m of groupOf.get(q) ?? [q]) out.add(m)
+    preds[s] = [...out]
+  }
   return preds
 }
 

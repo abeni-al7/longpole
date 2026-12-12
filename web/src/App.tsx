@@ -329,14 +329,30 @@ export function App() {
   )
 }
 
-// One line: how long the request took and what it mostly waited on.
+// One line: what the request mostly waited on. The pauses before retries are named
+// on their own rather than counted as the calling span's work.
 function verdictFor(analysis: Analysis): string {
-  const spans = analysis.model.nodes.length - (analysis.model.tree.syntheticRoot ? 1 : 0)
-  const top = [...analysis.path.own].filter(([, own]) => own > 0).sort((a, b) => b[1] - a[1]).slice(0, 2)
+  const { model, path, findings } = analysis
+  const spans = model.nodes.length - (model.tree.syntheticRoot ? 1 : 0)
+  const own = new Map(path.own)
+  let pauses = 0
+  for (const f of findings) {
+    if (f.kind !== 'retry') continue
+    for (const c of f.whatIf?.noGap ?? []) {
+      const parent = model.index.get(model.nodes[c]!.parent!)!
+      const cut = Math.min(model.plan.gap[c]!, own.get(parent) ?? 0)
+      own.set(parent, (own.get(parent) ?? 0) - cut)
+      pauses += cut
+    }
+  }
+  const items = [...own].filter(([, t]) => t > 0).map(([i, t]) => ({ text: spanLabel(model, i), t }))
+  if (pauses > 0) items.push({ text: 'pauses before retrying', t: pauses })
+  const top = items.sort((a, b) => b.t - a.t).slice(0, 2)
   if (!top.length) return `${spans} spans, none of them on a critical path.`
-  const named = top.map(([i, own]) => `${spanLabel(analysis.model, i)} (${ms(own)})`)
-  const errors = [...analysis.path.onPath].filter((i) => analysis.model.nodes[i]!.span.error).length
-  return `Mostly waiting on ${named.join(', then ')}. ${spans} spans${errors ? `, ${errors} failed on the path` : ''}.`
+  // A failed call shows up as a failed client span with failed spans inside it;
+  // count it once, at the outermost.
+  const failed = [...path.onPath].filter((i) => model.nodes[i]!.span.error && !model.nodes[i]!.parent?.span.error).length
+  return `Mostly waiting on ${top.map((x) => `${x.text} (${ms(x.t)})`).join(', then ')}. ${spans} spans${failed ? `; ${failed === 1 ? 'one call' : `${failed} calls`} on the path failed` : ''}.`
 }
 
 function servicesFrom(analysis: Analysis, own: Map<number, number>) {
