@@ -1,0 +1,51 @@
+/* Longpole: the expediting pass. White ticket stock on a stainless ground, a
+   graphite ticket rail, two-colour impact-printer ink (black, and red for the
+   long pole only), heat-lamp amber for slack. */
+
+:root {
+  /* Ground and stock */
+  --steel: #e1e6e9;          /* the pass: cool stainless */
+  --steel-2: #d3d9dd;        /* a recessed strip of the same steel */
+  --stock: #ffffff;          /* ticket paper */
+  --seam: #c3cbd0;           /* hairline between panels and rows */
+  --seam-soft: #e7ebee;
+
+  /* Rail */
+  --rail: #2b3136;           /* graphite ticket rail */
+  --rail-edge: #8d979f;      /* its polished edge line */
+  --rail-ink: #f2f4f5;
+  --rail-ink-2: #c2c9ce;     /* 9.0:1 on the rail */
+  --rail-field: #3a4147;
+
+  /* Ink */
+  --ink: #16191c;
+  --ink-2: #4a5258;          /* 7.9:1 on stock */
+  --ink-3: #626b72;          /* 5.4:1 on stock, 4.6:1 on steel */
+
+  /* The two printer colours and the lamp */
+  --red: #c8102e;            /* the long pole, and only the long pole: 5.9:1 on stock */
+  --red-tint: #f6d3d9;       /* a span on the path, around its own red pieces */
+  --red-wash: #fcf0f2;
+  --lamp: #e89a0c;           /* slack tails: time a span sat ready */
+  --lamp-ink: #7a5000;       /* lamp amber dark enough for text: 6.9:1 on stock */
+
+  /* Bars off the path */
+  --bar: #aab2b8;
+  --bar-strong: #7d878e;
+
+  /* Type */
+  --font: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  --font-ticket: 'Barlow Condensed', 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  --font-data: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.0625rem;
+  --step-2: 1.375rem;
+  --step-3: 2.25rem;
+
+  --radius: 6px;
+  --row: 30px;
+  --indent: 12px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

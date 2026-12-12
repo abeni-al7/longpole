@@ -112,7 +112,7 @@ export function findFindings(model: Model, path: CriticalPath): Finding[] {
   // Counted after the retries above are fixed, so a backoff is not counted twice.
   const afterRetries = combine(...retries)
   const baseline = pathTotal(model, afterRetries)
-  for (const [i, own] of path.own) {
+  for (const i of path.own.keys()) {
     if (!model.plan.waited[i]!.length || (i === 0 && model.tree.syntheticRoot)) continue
     const whatIf = combine(afterRetries, { scale: new Map([[i, 0]]) })
     const saving = baseline - pathTotal(model, whatIf)

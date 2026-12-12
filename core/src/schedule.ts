@@ -190,8 +190,10 @@ export function selfTime(model: Model, i: number): number {
   return own
 }
 
-// How long each span could have taken longer without the request finishing later
-// (the critical path method's total float), under the same model.
+// How much later each span could have ended without delaying the request (the
+// critical path method's total float). Gaps and tails are read from the times
+// given, so this holds for a what-if replay too, where a gap may be removed or a
+// parent's own work scaled.
 export function slack(model: Model, times: Times): Float64Array {
   const n = model.nodes.length
   const latestEnd = new Float64Array(n).fill(Infinity)
@@ -201,15 +203,19 @@ export function slack(model: Model, times: Times): Float64Array {
   for (let p = 0; p < n; p++) {
     const waited = plan.waited[p]!
     if (!waited.length) continue
-    const deadline = latestEnd[p]! - plan.tail[p]!
+    let lastChildEnd = times.start[p]!
+    for (const c of waited) lastChildEnd = Math.max(lastChildEnd, times.end[c]!)
+    const deadline = latestEnd[p]! - Math.max(0, times.end[p]! - lastChildEnd)
     // Latest start each child may take: its own latest end minus its length.
-    const byStartDesc = [...waited].sort((a, b) => times.start[b]! - times.start[a]!)
-    const latestStart = new Map<number, number>()
-    for (const c of byStartDesc) latestEnd[c] = deadline
-    for (const c of byStartDesc) {
-      const ls = latestEnd[c]! - (times.end[c]! - times.start[c]!)
-      latestStart.set(c, ls)
-      for (const q of plan.preds[c]!) latestEnd[q] = Math.min(latestEnd[q]!, ls - plan.gap[c]!)
+    // Children are visited successors first; start times alone cannot order a
+    // removed (zero-length) span and the one that followed it at the same instant.
+    for (const c of waited) latestEnd[c] = deadline
+    for (const c of successorsFirst(waited, plan.preds)) {
+      const latestStart = latestEnd[c]! - (times.end[c]! - times.start[c]!)
+      let ready = times.start[p]!
+      for (const q of plan.preds[c]!) ready = Math.max(ready, times.end[q]!)
+      const gap = Math.max(0, times.start[c]! - ready)
+      for (const q of plan.preds[c]!) latestEnd[q] = Math.min(latestEnd[q]!, latestStart - gap)
     }
   }
   const out = new Float64Array(n)
@@ -217,4 +223,17 @@ export function slack(model: Model, times: Times): Float64Array {
     out[i] = model.nodes[i]!.detached || latestEnd[i] === Infinity ? 0 : Math.max(0, latestEnd[i]! - times.end[i]!)
   }
   return out
+}
+
+// Siblings ordered so that every span comes before the spans it waited for.
+function successorsFirst(siblings: readonly number[], preds: readonly (readonly number[])[]): number[] {
+  const out: number[] = []
+  const seen = new Set<number>()
+  const visit = (c: number) => {
+    seen.add(c)
+    for (const q of preds[c]!) if (!seen.has(q)) visit(q)
+    out.push(c)
+  }
+  for (const c of siblings) if (!seen.has(c)) visit(c)
+  return out.reverse()
 }

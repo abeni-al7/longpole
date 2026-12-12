@@ -160,3 +160,17 @@ describe('names', () => {
     expect(displayName({ name: 'SELECT products', attributes: {} } as never)).toBe('SELECT products')
   })
 })
+
+describe('slack after a what-if', () => {
+  it('leaves no slack on a chain that is still critical once a retry is removed', () => {
+    const a = run([
+      { id: 'pay', service: 'store', start: 0, end: 100 },
+      { id: 'query', service: 'store', name: 'SELECT cart', parent: 'pay', start: 2, end: 10 },
+      { id: 'try1', service: 'store', name: 'POST /charge', parent: 'pay', start: 10, end: 40, error: true },
+      { id: 'try2', service: 'store', name: 'POST /charge', parent: 'pay', start: 60, end: 98 },
+    ])
+    const retry = a.findings.find((f) => f.kind === 'retry')!
+    const r = runWhatIf(a, retry.whatIf!)
+    for (const i of r.path.onPath) expect(r.slack[i]).toBeLessThan(1)
+  })
+})
