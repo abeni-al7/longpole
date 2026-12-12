@@ -1,0 +1,198 @@
+// The replay model: what each span waited for, so the trace can be re-run with a
+// span made faster and the critical path recomputed (docs/adr/0002).
+//
+// A trace records when things happened, not why. The model assumes:
+//   - a child waits for its parent to start, then for every sibling that finished
+//     before it started, then for its own gap (the parent's work in between);
+//   - a parent finishes when the last child it waited for finishes, plus its own
+//     work after that (its tail);
+//   - detached children (see tree.ts) are placed by the same rule but never hold
+//     their parent up.
+// "Self time" is a span's own work: its gaps and its tail, or, for a span with no
+// children it waited for, its whole duration.
+
+import { TraceError } from './model.ts'
+import type { Node, Tree } from './tree.ts'
+
+const TOLERANCE = 1 // microseconds: exporters round, and back-to-back calls touch
+const MAX_DEPTH = 5000
+
+export interface Times {
+  start: Float64Array
+  end: Float64Array
+}
+
+interface Plan {
+  // Immediate predecessors among the parent's waited children (node indexes).
+  preds: number[][]
+  // For a child with predecessors: time between the latest of them ending and the
+  // child starting. Without predecessors: time from the parent's start.
+  gap: Float64Array
+  // Parent's own work after its last waited child, or its whole duration for a leaf.
+  tail: Float64Array
+  // Children each node waits for, and children it does not, in start order.
+  waited: number[][]
+  detached: number[][]
+}
+
+export interface Model {
+  tree: Tree
+  nodes: Node[]
+  index: Map<Node, number>
+  plan: Plan
+  // Reported times, with children clamped inside their parent's start (clock skew).
+  original: Times
+}
+
+export interface WhatIf {
+  // Multiply a span's self time (0 makes it instant, 1 leaves it alone).
+  scale?: ReadonlyMap<number, number>
+  // Remove a span and everything under it: it takes no time and its gap goes too.
+  remove?: ReadonlySet<number>
+  // Groups of siblings to start together, as if called concurrently.
+  together?: readonly (readonly number[])[]
+}
+
+export function buildModel(tree: Tree): Model {
+  const nodes = tree.nodes
+  const index = new Map<Node, number>()
+  nodes.forEach((n, i) => index.set(n, i))
+  const n = nodes.length
+  const original: Times = { start: new Float64Array(n), end: new Float64Array(n) }
+  for (let i = 0; i < n; i++) {
+    const node = nodes[i]!
+    if (node.depth > MAX_DEPTH) throw new TraceError(`Spans are nested more than ${MAX_DEPTH} deep.`)
+    const parentStart = node.parent ? original.start[index.get(node.parent)!]! : -Infinity
+    original.start[i] = Math.max(node.span.start, parentStart)
+    original.end[i] = Math.max(node.span.end, original.start[i]!)
+  }
+
+  const plan: Plan = {
+    preds: nodes.map(() => []),
+    gap: new Float64Array(n),
+    tail: new Float64Array(n),
+    waited: nodes.map(() => []),
+    detached: nodes.map(() => []),
+  }
+  const { start, end } = original
+  for (let p = 0; p < n; p++) {
+    const kids = nodes[p]!.children.map((c) => index.get(c)!)
+    const waited = kids.filter((c) => !nodes[c]!.detached)
+    plan.waited[p] = waited
+    plan.detached[p] = kids.filter((c) => nodes[c]!.detached)
+
+    // Waited siblings by end time, with the latest start among each prefix, so a
+    // child's immediate predecessors are found without comparing every pair.
+    const byEnd = [...waited].sort((a, b) => end[a]! - end[b]!)
+    const prefixMaxStart = new Float64Array(byEnd.length)
+    let running = -Infinity
+    byEnd.forEach((c, i) => {
+      running = Math.max(running, start[c]!)
+      prefixMaxStart[i] = running
+    })
+
+    for (const c of kids) {
+      // Siblings that ended before c started: the prefix of byEnd.
+      let lo = 0
+      let hi = byEnd.length
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1
+        if (end[byEnd[mid]!]! <= start[c]! + TOLERANCE) lo = mid + 1
+        else hi = mid
+      }
+      const preds: number[] = []
+      let latestEnd = -Infinity
+      if (lo > 0) {
+        // A predecessor that ended before another predecessor started is already
+        // implied by it; keep only the ones that ended after the latest such start.
+        const cutoff = prefixMaxStart[lo - 1]! + TOLERANCE
+        for (let i = lo - 1; i >= 0; i--) {
+          const q = byEnd[i]!
+          if (q === c) continue
+          if (end[q]! <= cutoff && preds.length) break
+          preds.push(q)
+          latestEnd = Math.max(latestEnd, end[q]!)
+        }
+      }
+      plan.preds[c] = preds
+      plan.gap[c] = preds.length ? Math.max(0, start[c]! - latestEnd) : start[c]! - start[p]!
+    }
+
+    const lastEnd = waited.reduce((max, c) => Math.max(max, end[c]!), -Infinity)
+    plan.tail[p] = waited.length ? Math.max(0, end[p]! - lastEnd) : end[p]! - start[p]!
+  }
+  return { tree, nodes, index, plan, original }
+}
+
+// Re-runs the trace under a what-if and returns every span's new times.
+export function replay(model: Model, whatIf: WhatIf = {}): Times {
+  const n = model.nodes.length
+  const times: Times = { start: new Float64Array(n), end: new Float64Array(n) }
+  const { plan } = model
+  const scale = whatIf.scale ?? new Map<number, number>()
+  const remove = whatIf.remove ?? new Set<number>()
+  // A grouped sibling borrows the first member's predecessors and gap.
+  const leader = new Map<number, number>()
+  for (const group of whatIf.together ?? []) for (const m of group.slice(1)) leader.set(m, group[0]!)
+
+  const run = (i: number, startAt: number, removed: boolean): void => {
+    times.start[i] = startAt
+    const k = removed ? 0 : (scale.get(i) ?? 1)
+    const placeChild = (c: number) => {
+      const from = leader.get(c) ?? c
+      const preds = plan.preds[from]!
+      const goneToo = removed || remove.has(c)
+      const gap = goneToo ? 0 : plan.gap[from]! * k
+      const anchor = preds.length ? Math.max(...preds.map((q) => times.end[q]!)) : startAt
+      run(c, anchor + gap, goneToo)
+    }
+    // Children in start order: a child's predecessors always start before it.
+    let lastEnd = startAt
+    for (const c of plan.waited[i]!) {
+      placeChild(c)
+      lastEnd = Math.max(lastEnd, times.end[c]!)
+    }
+    for (const c of plan.detached[i]!) placeChild(c)
+    times.end[i] = (plan.waited[i]!.length ? lastEnd : startAt) + plan.tail[i]! * k
+  }
+  run(0, model.original.start[0]!, false)
+  return times
+}
+
+// Self time: a span's own work, not spent waiting on a call it made.
+export function selfTime(model: Model, i: number): number {
+  const { plan } = model
+  if (!plan.waited[i]!.length) return plan.tail[i]!
+  let own = plan.tail[i]!
+  for (const c of plan.waited[i]!) own += plan.gap[c]!
+  return own
+}
+
+// How long each span could have taken longer without the request finishing later
+// (the critical path method's total float), under the same model.
+export function slack(model: Model, times: Times): Float64Array {
+  const n = model.nodes.length
+  const latestEnd = new Float64Array(n).fill(Infinity)
+  const { plan } = model
+  latestEnd[0] = times.end[0]!
+  // Parents come before children in model order, so one forward pass works.
+  for (let p = 0; p < n; p++) {
+    const waited = plan.waited[p]!
+    if (!waited.length) continue
+    const deadline = latestEnd[p]! - plan.tail[p]!
+    // Latest start each child may take: its own latest end minus its length.
+    const byStartDesc = [...waited].sort((a, b) => times.start[b]! - times.start[a]!)
+    const latestStart = new Map<number, number>()
+    for (const c of byStartDesc) latestEnd[c] = deadline
+    for (const c of byStartDesc) {
+      const ls = latestEnd[c]! - (times.end[c]! - times.start[c]!)
+      latestStart.set(c, ls)
+      for (const q of plan.preds[c]!) latestEnd[q] = Math.min(latestEnd[q]!, ls - plan.gap[c]!)
+    }
+  }
+  const out = new Float64Array(n)
+  for (let i = 0; i < n; i++) {
+    out[i] = model.nodes[i]!.detached || latestEnd[i] === Infinity ? 0 : Math.max(0, latestEnd[i]! - times.end[i]!)
+  }
+  return out
+}

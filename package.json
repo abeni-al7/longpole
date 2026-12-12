@@ -1,0 +1,11 @@
+{
+  "name": "longpole",
+  "private": true,
+  "type": "module",
+  "workspaces": ["core", "web"],
+  "scripts": {
+    "test": "npm test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": { "node": ">=22.18" }
+}
