@@ -1,0 +1,930 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "telemetry.sdk.language",
+      "value": {
+       "stringValue": "python"
+      }
+     },
+     {
+      "key": "telemetry.sdk.name",
+      "value": {
+       "stringValue": "opentelemetry"
+      }
+     },
+     {
+      "key": "telemetry.sdk.version",
+      "value": {
+       "stringValue": "1.46.1"
+      }
+     },
+     {
+      "key": "service.instance.id",
+      "value": {
+       "stringValue": "d6616c56-dc08-4233-a47b-6774fcf1c9ba"
+      }
+     },
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "storefront"
+      }
+     },
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "demo"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "longpole capture"
+     },
+     "spans": [
+      {
+       "attributes": [
+        {
+         "key": "http.scheme",
+         "value": {
+          "stringValue": "http"
+         }
+        },
+        {
+         "key": "http.host",
+         "value": {
+          "stringValue": "127.0.0.1:9101"
+         }
+        },
+        {
+         "key": "net.host.port",
+         "value": {
+          "intValue": "9101"
+         }
+        },
+        {
+         "key": "http.flavor",
+         "value": {
+          "stringValue": "1.1"
+         }
+        },
+        {
+         "key": "http.target",
+         "value": {
+          "stringValue": "/checkout"
+         }
+        },
+        {
+         "key": "http.url",
+         "value": {
+          "stringValue": "http://127.0.0.1:9101/checkout?fast=true"
+         }
+        },
+        {
+         "key": "http.method",
+         "value": {
+          "stringValue": "POST"
+         }
+        },
+        {
+         "key": "http.server_name",
+         "value": {
+          "stringValue": "127.0.0.1:9101"
+         }
+        },
+        {
+         "key": "http.user_agent",
+         "value": {
+          "stringValue": "python-httpx/0.29.0"
+         }
+        },
+        {
+         "key": "net.peer.ip",
+         "value": {
+          "stringValue": "127.0.0.1"
+         }
+        },
+        {
+         "key": "net.peer.port",
+         "value": {
+          "intValue": "44970"
+         }
+        },
+        {
+         "key": "http.route",
+         "value": {
+          "stringValue": "/checkout"
+         }
+        },
+        {
+         "key": "http.status_code",
+         "value": {
+          "intValue": "200"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1797064732575164328",
+       "flags": 256,
+       "kind": "SPAN_KIND_SERVER",
+       "name": "POST /checkout",
+       "spanId": "6fb2615328b73e9c",
+       "startTimeUnixNano": "1797064732256506469",
+       "status": {},
+       "traceId": "b8e29226bd3c62605c61dfbf0b7b9443"
+      },
+      {
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "sqlite"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "select product_id, quantity from cart_lines where cart_id = ?"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1797064732261085668",
+       "flags": 256,
+       "kind": "SPAN_KIND_CLIENT",
+       "name": "SELECT cart_lines",
+       "parentSpanId": "6fb2615328b73e9c",
+       "spanId": "99be1bfd30eadea2",
+       "startTimeUnixNano": "1797064732256931356",
+       "status": {},
+       "traceId": "b8e29226bd3c62605c61dfbf0b7b9443"
+      },
+      {
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "sqlite"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "select id, price_cents, weight_g from products where id in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1797064732266739947",
+       "flags": 256,
+       "kind": "SPAN_KIND_CLIENT",
+       "name": "SELECT products",
+       "parentSpanId": "6fb2615328b73e9c",
+       "spanId": "f814d99cbc989043",
+       "startTimeUnixNano": "1797064732261254346",
+       "status": {},
+       "traceId": "b8e29226bd3c62605c61dfbf0b7b9443"
+      },
+      {
+       "attributes": [
+        {
+         "key": "http.method",
+         "value": {
+          "stringValue": "GET"
+         }
+        },
+        {
+         "key": "http.url",
+         "value": {
+          "stringValue": "http://127.0.0.1:9102/stock?ids=3%2C7%2C8%2C12%2C15%2C21%2C22%2C30%2C33%2C38"
+         }
+        },
+        {
+         "key": "http.status_code",
+         "value": {
+          "intValue": "200"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1797064732332248543",
+       "flags": 256,
+       "kind": "SPAN_KIND_CLIENT",
+       "name": "GET",
+       "parentSpanId": "6fb2615328b73e9c",
+       "spanId": "97c5a58fe3f7f24c",
+       "startTimeUnixNano": "1797064732288317128",
+       "status": {},
+       "traceId": "b8e29226bd3c62605c61dfbf0b7b9443"
+      },
+      {
+       "attributes": [
+        {
+         "key": "http.method",
+         "value": {
+          "stringValue": "GET"
+         }
+        },
+        {
+         "key": "http.url",
+         "value": {
+          "stringValue": "http://127.0.0.1:9103/quote?grams=3279"
+         }
+        },
+        {
+         "key": "http.status_code",
+         "value": {
+          "intValue": "200"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1797064732357183110",
+       "flags": 256,
+       "kind": "SPAN_KIND_CLIENT",
+       "name": "GET",
+       "parentSpanId": "6fb2615328b73e9c",
+       "spanId": "5c361a656aaaf51f",
+       "startTimeUnixNano": "1797064732289371772",
+       "status": {},
+       "traceId": "b8e29226bd3c62605c61dfbf0b7b9443"
+      },
+      {
+       "attributes": [
+        {
+         "key": "http.method",
+         "value": {
+          "stringValue": "POST"
+         }
+        },
+        {
+         "key": "http.url",
+         "value": {
+          "stringValue": "http://127.0.0.1:9104/charge"
+         }
+        },
+        {
+         "key": "http.status_code",
+         "value": {
+          "intValue": "503"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1797064732392920762",
+       "flags": 256,
+       "kind": "SPAN_KIND_CLIENT",
+       "name": "POST",
+       "parentSpanId": "6fb2615328b73e9c",
+       "spanId": "e20252cb638ebeb2",
+       "startTimeUnixNano": "1797064732358683325",
+       "status": {
+        "code": "STATUS_CODE_ERROR"
+       },
+       "traceId": "b8e29226bd3c62605c61dfbf0b7b9443"
+      },
+      {
+       "attributes": [
+        {
+         "key": "http.method",
+         "value": {
+          "stringValue": "POST"
+         }
+        },
+        {
+         "key": "http.url",
+         "value": {
+          "stringValue": "http://127.0.0.1:9104/charge"
+         }
+        },
+        {
+         "key": "http.status_code",
+         "value": {
+          "intValue": "200"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1797064732571026952",
+       "flags": 256,
+       "kind": "SPAN_KIND_CLIENT",
+       "name": "POST",
+       "parentSpanId": "6fb2615328b73e9c",
+       "spanId": "43ef16aba9efd7cf",
+       "startTimeUnixNano": "1797064732444888447",
+       "status": {},
+       "traceId": "b8e29226bd3c62605c61dfbf0b7b9443"
+      },
+      {
+       "endTimeUnixNano": "1797064732665710467",
+       "flags": 256,
+       "kind": "SPAN_KIND_PRODUCER",
+       "name": "send receipt email",
+       "parentSpanId": "6fb2615328b73e9c",
+       "spanId": "64c6211ad1479539",
+       "startTimeUnixNano": "1797064732575370425",
+       "status": {},
+       "traceId": "b8e29226bd3c62605c61dfbf0b7b9443"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "telemetry.sdk.language",
+      "value": {
+       "stringValue": "python"
+      }
+     },
+     {
+      "key": "telemetry.sdk.name",
+      "value": {
+       "stringValue": "opentelemetry"
+      }
+     },
+     {
+      "key": "telemetry.sdk.version",
+      "value": {
+       "stringValue": "1.46.1"
+      }
+     },
+     {
+      "key": "service.instance.id",
+      "value": {
+       "stringValue": "56a4c7fe-705e-4478-8829-ba0b6b5a618b"
+      }
+     },
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "inventory"
+      }
+     },
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "demo"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "longpole capture"
+     },
+     "spans": [
+      {
+       "attributes": [
+        {
+         "key": "http.scheme",
+         "value": {
+          "stringValue": "http"
+         }
+        },
+        {
+         "key": "http.host",
+         "value": {
+          "stringValue": "127.0.0.1:9102"
+         }
+        },
+        {
+         "key": "net.host.port",
+         "value": {
+          "intValue": "9102"
+         }
+        },
+        {
+         "key": "http.flavor",
+         "value": {
+          "stringValue": "1.1"
+         }
+        },
+        {
+         "key": "http.target",
+         "value": {
+          "stringValue": "/stock"
+         }
+        },
+        {
+         "key": "http.url",
+         "value": {
+          "stringValue": "http://127.0.0.1:9102/stock?ids=3,7,8,12,15,21,22,30,33,38"
+         }
+        },
+        {
+         "key": "http.method",
+         "value": {
+          "stringValue": "GET"
+         }
+        },
+        {
+         "key": "http.server_name",
+         "value": {
+          "stringValue": "127.0.0.1:9102"
+         }
+        },
+        {
+         "key": "http.user_agent",
+         "value": {
+          "stringValue": "python-httpx/0.29.0"
+         }
+        },
+        {
+         "key": "net.peer.ip",
+         "value": {
+          "stringValue": "127.0.0.1"
+         }
+        },
+        {
+         "key": "net.peer.port",
+         "value": {
+          "intValue": "41760"
+         }
+        },
+        {
+         "key": "http.route",
+         "value": {
+          "stringValue": "/stock"
+         }
+        },
+        {
+         "key": "http.status_code",
+         "value": {
+          "intValue": "200"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1797064732329346870",
+       "flags": 768,
+       "kind": "SPAN_KIND_SERVER",
+       "name": "GET /stock",
+       "parentSpanId": "97c5a58fe3f7f24c",
+       "spanId": "669f8d5cbfa373d4",
+       "startTimeUnixNano": "1797064732293016656",
+       "status": {},
+       "traceId": "b8e29226bd3c62605c61dfbf0b7b9443"
+      },
+      {
+       "endTimeUnixNano": "1797064732328802172",
+       "flags": 256,
+       "kind": "SPAN_KIND_INTERNAL",
+       "name": "check warehouse levels",
+       "parentSpanId": "669f8d5cbfa373d4",
+       "spanId": "6c407a81c1524ea7",
+       "startTimeUnixNano": "1797064732293367453",
+       "status": {},
+       "traceId": "b8e29226bd3c62605c61dfbf0b7b9443"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "telemetry.sdk.language",
+      "value": {
+       "stringValue": "python"
+      }
+     },
+     {
+      "key": "telemetry.sdk.name",
+      "value": {
+       "stringValue": "opentelemetry"
+      }
+     },
+     {
+      "key": "telemetry.sdk.version",
+      "value": {
+       "stringValue": "1.46.1"
+      }
+     },
+     {
+      "key": "service.instance.id",
+      "value": {
+       "stringValue": "01f20e32-99c5-4200-a734-cec22498f1ca"
+      }
+     },
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "shipping"
+      }
+     },
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "demo"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "longpole capture"
+     },
+     "spans": [
+      {
+       "attributes": [
+        {
+         "key": "http.scheme",
+         "value": {
+          "stringValue": "http"
+         }
+        },
+        {
+         "key": "http.host",
+         "value": {
+          "stringValue": "127.0.0.1:9103"
+         }
+        },
+        {
+         "key": "net.host.port",
+         "value": {
+          "intValue": "9103"
+         }
+        },
+        {
+         "key": "http.flavor",
+         "value": {
+          "stringValue": "1.1"
+         }
+        },
+        {
+         "key": "http.target",
+         "value": {
+          "stringValue": "/quote"
+         }
+        },
+        {
+         "key": "http.url",
+         "value": {
+          "stringValue": "http://127.0.0.1:9103/quote?grams=3279"
+         }
+        },
+        {
+         "key": "http.method",
+         "value": {
+          "stringValue": "GET"
+         }
+        },
+        {
+         "key": "http.server_name",
+         "value": {
+          "stringValue": "127.0.0.1:9103"
+         }
+        },
+        {
+         "key": "http.user_agent",
+         "value": {
+          "stringValue": "python-httpx/0.29.0"
+         }
+        },
+        {
+         "key": "net.peer.ip",
+         "value": {
+          "stringValue": "127.0.0.1"
+         }
+        },
+        {
+         "key": "net.peer.port",
+         "value": {
+          "intValue": "56798"
+         }
+        },
+        {
+         "key": "http.route",
+         "value": {
+          "stringValue": "/quote"
+         }
+        },
+        {
+         "key": "http.status_code",
+         "value": {
+          "intValue": "200"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1797064732355665536",
+       "flags": 768,
+       "kind": "SPAN_KIND_SERVER",
+       "name": "GET /quote",
+       "parentSpanId": "5c361a656aaaf51f",
+       "spanId": "58ee365219780397",
+       "startTimeUnixNano": "1797064732294107619",
+       "status": {},
+       "traceId": "b8e29226bd3c62605c61dfbf0b7b9443"
+      },
+      {
+       "endTimeUnixNano": "1797064732355090927",
+       "flags": 256,
+       "kind": "SPAN_KIND_CLIENT",
+       "name": "carrier rate lookup",
+       "parentSpanId": "58ee365219780397",
+       "spanId": "b4e5724a10fb7528",
+       "startTimeUnixNano": "1797064732294432345",
+       "status": {},
+       "traceId": "b8e29226bd3c62605c61dfbf0b7b9443"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "telemetry.sdk.language",
+      "value": {
+       "stringValue": "python"
+      }
+     },
+     {
+      "key": "telemetry.sdk.name",
+      "value": {
+       "stringValue": "opentelemetry"
+      }
+     },
+     {
+      "key": "telemetry.sdk.version",
+      "value": {
+       "stringValue": "1.46.1"
+      }
+     },
+     {
+      "key": "service.instance.id",
+      "value": {
+       "stringValue": "860f0e03-ae6f-4146-b7a1-c80b942cd317"
+      }
+     },
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "payments"
+      }
+     },
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "demo"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "longpole capture"
+     },
+     "spans": [
+      {
+       "attributes": [
+        {
+         "key": "http.scheme",
+         "value": {
+          "stringValue": "http"
+         }
+        },
+        {
+         "key": "http.host",
+         "value": {
+          "stringValue": "127.0.0.1:9104"
+         }
+        },
+        {
+         "key": "net.host.port",
+         "value": {
+          "intValue": "9104"
+         }
+        },
+        {
+         "key": "http.flavor",
+         "value": {
+          "stringValue": "1.1"
+         }
+        },
+        {
+         "key": "http.target",
+         "value": {
+          "stringValue": "/charge"
+         }
+        },
+        {
+         "key": "http.url",
+         "value": {
+          "stringValue": "http://127.0.0.1:9104/charge"
+         }
+        },
+        {
+         "key": "http.method",
+         "value": {
+          "stringValue": "POST"
+         }
+        },
+        {
+         "key": "http.server_name",
+         "value": {
+          "stringValue": "127.0.0.1:9104"
+         }
+        },
+        {
+         "key": "http.user_agent",
+         "value": {
+          "stringValue": "python-httpx/0.29.0"
+         }
+        },
+        {
+         "key": "net.peer.ip",
+         "value": {
+          "stringValue": "127.0.0.1"
+         }
+        },
+        {
+         "key": "net.peer.port",
+         "value": {
+          "intValue": "59646"
+         }
+        },
+        {
+         "key": "http.route",
+         "value": {
+          "stringValue": "/charge"
+         }
+        },
+        {
+         "key": "http.status_code",
+         "value": {
+          "intValue": "503"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1797064732392583834",
+       "flags": 768,
+       "kind": "SPAN_KIND_SERVER",
+       "name": "POST /charge",
+       "parentSpanId": "e20252cb638ebeb2",
+       "spanId": "6e0fccab87cdfc03",
+       "startTimeUnixNano": "1797064732360872404",
+       "status": {
+        "code": "STATUS_CODE_ERROR"
+       },
+       "traceId": "b8e29226bd3c62605c61dfbf0b7b9443"
+      },
+      {
+       "endTimeUnixNano": "1797064732392251230",
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "exception.type",
+           "value": {
+            "stringValue": "fastapi.exceptions.HTTPException"
+           }
+          },
+          {
+           "key": "exception.message",
+           "value": {
+            "stringValue": "503: issuer unavailable"
+           }
+          },
+          {
+           "key": "exception.stacktrace",
+           "value": {
+            "stringValue": "Traceback (most recent call last):\n  File \"/srv/longpole/examples/shop/.venv/lib/python3.14/site-packages/opentelemetry/trace/__init__.py\", line 634, in use_span\n    yield span\n  File \"/srv/longpole/examples/shop/.venv/lib/python3.14/site-packages/opentelemetry/sdk/trace/__init__.py\", line 1252, in start_as_current_span\n    yield span\n  File \"/srv/longpole/examples/shop/shop.py\", line 160, in charge\n    raise HTTPException(503, \"issuer unavailable\")\nfastapi.exceptions.HTTPException: 503: issuer unavailable\n"
+           }
+          },
+          {
+           "key": "exception.escaped",
+           "value": {
+            "stringValue": "False"
+           }
+          }
+         ],
+         "name": "exception",
+         "timeUnixNano": "1797064732392237900"
+        }
+       ],
+       "flags": 256,
+       "kind": "SPAN_KIND_CLIENT",
+       "name": "card network authorise",
+       "parentSpanId": "6e0fccab87cdfc03",
+       "spanId": "8ad941b60207cc27",
+       "startTimeUnixNano": "1797064732361612466",
+       "status": {
+        "code": "STATUS_CODE_ERROR",
+        "message": "issuer unavailable"
+       },
+       "traceId": "b8e29226bd3c62605c61dfbf0b7b9443"
+      },
+      {
+       "attributes": [
+        {
+         "key": "http.scheme",
+         "value": {
+          "stringValue": "http"
+         }
+        },
+        {
+         "key": "http.host",
+         "value": {
+          "stringValue": "127.0.0.1:9104"
+         }
+        },
+        {
+         "key": "net.host.port",
+         "value": {
+          "intValue": "9104"
+         }
+        },
+        {
+         "key": "http.flavor",
+         "value": {
+          "stringValue": "1.1"
+         }
+        },
+        {
+         "key": "http.target",
+         "value": {
+          "stringValue": "/charge"
+         }
+        },
+        {
+         "key": "http.url",
+         "value": {
+          "stringValue": "http://127.0.0.1:9104/charge"
+         }
+        },
+        {
+         "key": "http.method",
+         "value": {
+          "stringValue": "POST"
+         }
+        },
+        {
+         "key": "http.server_name",
+         "value": {
+          "stringValue": "127.0.0.1:9104"
+         }
+        },
+        {
+         "key": "http.user_agent",
+         "value": {
+          "stringValue": "python-httpx/0.29.0"
+         }
+        },
+        {
+         "key": "net.peer.ip",
+         "value": {
+          "stringValue": "127.0.0.1"
+         }
+        },
+        {
+         "key": "net.peer.port",
+         "value": {
+          "intValue": "59646"
+         }
+        },
+        {
+         "key": "http.route",
+         "value": {
+          "stringValue": "/charge"
+         }
+        },
+        {
+         "key": "http.status_code",
+         "value": {
+          "intValue": "200"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1797064732569771998",
+       "flags": 768,
+       "kind": "SPAN_KIND_SERVER",
+       "name": "POST /charge",
+       "parentSpanId": "43ef16aba9efd7cf",
+       "spanId": "cecc8d3c67649f17",
+       "startTimeUnixNano": "1797064732447847759",
+       "status": {},
+       "traceId": "b8e29226bd3c62605c61dfbf0b7b9443"
+      },
+      {
+       "endTimeUnixNano": "1797064732568585335",
+       "flags": 256,
+       "kind": "SPAN_KIND_CLIENT",
+       "name": "card network authorise",
+       "parentSpanId": "cecc8d3c67649f17",
+       "spanId": "b76a56c1688024e4",
+       "startTimeUnixNano": "1797064732448090768",
+       "status": {},
+       "traceId": "b8e29226bd3c62605c61dfbf0b7b9443"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

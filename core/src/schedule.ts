@@ -51,6 +51,24 @@ export interface WhatIf {
   remove?: ReadonlySet<number>
   // Groups of siblings to start together, as if called concurrently.
   together?: readonly (readonly number[])[]
+  // Spans whose gap (the wait before them) is removed, such as a retry's backoff.
+  noGap?: ReadonlySet<number>
+}
+
+// Several what-ifs applied at once.
+export function combine(...all: (WhatIf | null)[]): WhatIf {
+  const scale = new Map<number, number>()
+  const remove = new Set<number>()
+  const noGap = new Set<number>()
+  const together: number[][] = []
+  for (const w of all) {
+    if (!w) continue
+    w.scale?.forEach((k, i) => scale.set(i, Math.min(k, scale.get(i) ?? 1)))
+    w.remove?.forEach((i) => remove.add(i))
+    w.noGap?.forEach((i) => noGap.add(i))
+    w.together?.forEach((g) => together.push([...g]))
+  }
+  return { scale, remove, noGap, together }
 }
 
 export function buildModel(tree: Tree): Model {
@@ -62,9 +80,12 @@ export function buildModel(tree: Tree): Model {
   for (let i = 0; i < n; i++) {
     const node = nodes[i]!
     if (node.depth > MAX_DEPTH) throw new TraceError(`Spans are nested more than ${MAX_DEPTH} deep.`)
-    const parentStart = node.parent ? original.start[index.get(node.parent)!]! : -Infinity
-    original.start[i] = Math.max(node.span.start, parentStart)
-    original.end[i] = Math.max(node.span.end, original.start[i]!)
+    const parent = node.parent ? index.get(node.parent)! : -1
+    const parentStart = parent >= 0 ? original.start[parent]! : -Infinity
+    // A child the parent waited for is analysed inside the parent (clock skew).
+    const parentEnd = parent >= 0 && !node.detached ? original.end[parent]! : Infinity
+    original.start[i] = Math.min(Math.max(node.span.start, parentStart), parentEnd)
+    original.end[i] = Math.max(Math.min(node.span.end, parentEnd), original.start[i]!)
   }
 
   const plan: Plan = {
@@ -131,6 +152,7 @@ export function replay(model: Model, whatIf: WhatIf = {}): Times {
   const { plan } = model
   const scale = whatIf.scale ?? new Map<number, number>()
   const remove = whatIf.remove ?? new Set<number>()
+  const noGap = whatIf.noGap ?? new Set<number>()
   // A grouped sibling borrows the first member's predecessors and gap.
   const leader = new Map<number, number>()
   for (const group of whatIf.together ?? []) for (const m of group.slice(1)) leader.set(m, group[0]!)
@@ -142,7 +164,7 @@ export function replay(model: Model, whatIf: WhatIf = {}): Times {
       const from = leader.get(c) ?? c
       const preds = plan.preds[from]!
       const goneToo = removed || remove.has(c)
-      const gap = goneToo ? 0 : plan.gap[from]! * k
+      const gap = goneToo || noGap.has(c) ? 0 : plan.gap[from]! * k
       const anchor = preds.length ? Math.max(...preds.map((q) => times.end[q]!)) : startAt
       run(c, anchor + gap, goneToo)
     }

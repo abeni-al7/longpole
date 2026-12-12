@@ -13,8 +13,8 @@ export interface Node {
   detached: boolean
   // The parent span id named a span that is not in the file.
   orphan: boolean
-  // The span is drawn as reported, but analysed inside its parent's start,
-  // because hosts' clocks disagree (see docs/adr/0003).
+  // The span is drawn as reported, but analysed inside its parent's start and
+  // end, because hosts' clocks disagree (see docs/adr/0003).
   skewed: boolean
 }
 
@@ -29,6 +29,9 @@ export interface Tree {
 }
 
 export const SYNTHETIC_ID = '(trace)'
+
+// Microseconds a child may run past its parent before it counts as not awaited.
+const OVERRUN_TOLERANCE = 100
 
 export function buildTree(trace: Trace): Tree {
   const byId = new Map<string, Node>()
@@ -92,10 +95,17 @@ export function buildTree(trace: Trace): Tree {
     const parent = node.parent
     if (parent) {
       node.depth = parent.depth + 1
-      // Detached work does not hold the parent up; neither does anything that
-      // outlived it. A tiny tolerance absorbs rounding in exporters.
-      if (node.span.end > parent.span.end + 1) node.detached = true
-      if (node.span.start < parent.span.start - 1) node.skewed = true
+      const overrun = node.span.end - parent.span.end
+      if (overrun > OVERRUN_TOLERANCE) {
+        // A server span under the client call that reached it finishes writing its
+        // response after the client has read it, so it often ends a little later.
+        // That is still a call the client waited for; only a server that outlived
+        // the call by more than half its own length was left behind (a timeout).
+        const rpc = parent.span.kind === 'client' && node.span.kind === 'server'
+        if (rpc && overrun <= 0.5 * (node.span.end - node.span.start)) node.skewed = true
+        else node.detached = true
+      }
+      if (node.span.start < parent.span.start - OVERRUN_TOLERANCE) node.skewed = true
     }
     for (let i = node.children.length - 1; i >= 0; i--) stack.push(node.children[i]!)
   }

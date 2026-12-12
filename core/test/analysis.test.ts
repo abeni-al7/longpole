@@ -51,6 +51,20 @@ describe('critical path', () => {
     expect(a.path.onPath.has(idx(a, 'async'))).toBe(false)
   })
 
+  it('counts a server span that ends just after its client call as awaited', () => {
+    const doc = JSON.parse(otlp([
+      { id: 'root', start: 0, end: 100 },
+      { id: 'call', parent: 'root', start: 10, end: 50 },
+      { id: 'server', service: 'api', parent: 'call', start: 12, end: 52 },
+    ]))
+    for (const rs of doc.resourceSpans) for (const sp of rs.scopeSpans[0].spans) sp.kind = sp.name === 'server' ? 2 : 3
+    const a = analyze(readTraces(JSON.stringify(doc)).traces[0]!)
+    const server = a.model.nodes[idx(a, 'server')]!
+    expect(server.detached).toBe(false)
+    expect(server.skewed).toBe(true)
+    expect(a.path.onPath.has(idx(a, 'server'))).toBe(true)
+  })
+
   it('reads a child that starts before its parent (clock skew) inside the parent', () => {
     const a = run([
       { id: 'root', start: 10, end: 100 },
@@ -113,8 +127,9 @@ describe('findings', () => {
     ])
     const f = a.findings.find((x) => x.kind === 'retry')!
     expect(f.title).toBe('2 failed attempts before store POST /charge succeeded')
-    // The 5 ms pause before the attempt that worked still happens.
-    expect(ms(f.saving)).toBe(70)
+    // The failed attempts and the pauses before each retry go; 13 ms of work and
+    // 2 ms of the parent's own tail remain.
+    expect(ms(f.saving)).toBe(75)
     expect(a.findings.some((x) => x.kind === 'error')).toBe(false)
   })
 
@@ -134,5 +149,14 @@ describe('findings', () => {
       { id: 'db', parent: 'root', start: 0.2, end: 19.8 },
     ])
     expect(a.findings).toEqual([])
+  })
+})
+
+describe('names', () => {
+  it('adds the path to a span named only by its HTTP method', async () => {
+    const { displayName } = await import('../src/findings.ts')
+    const span = { name: 'GET', attributes: { 'http.url': 'http://127.0.0.1:9102/stock?ids=3' } }
+    expect(displayName(span as never)).toBe('GET /stock')
+    expect(displayName({ name: 'SELECT products', attributes: {} } as never)).toBe('SELECT products')
   })
 })
